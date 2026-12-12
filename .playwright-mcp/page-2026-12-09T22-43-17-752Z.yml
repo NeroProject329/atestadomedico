@@ -1,0 +1,107 @@
+- generic [active] [ref=f27e1]:
+  - banner [ref=f27e2]:
+    - navigation [ref=f27e3]:
+      - button "Atestado Rápido" [ref=f27e4] [cursor=pointer]
+      - button "Abrir menu" [ref=f27e7] [cursor=pointer]
+  - main [ref=f27e12]:
+    - generic [ref=f27e13]:
+      - generic [ref=f27e14]:
+        - button "← Voltar para Início" [ref=f27e15] [cursor=pointer]
+        - heading "Solicitação Expressa" [level=2] [ref=f27e16]
+      - generic [ref=f27e17]: AMBIENTE 100% SEGURO
+    - list [ref=f27e21]:
+      - listitem [ref=f27e22]:
+        - generic [ref=f27e23]: "1"
+        - generic [ref=f27e24]: Problema
+      - listitem [ref=f27e25]:
+        - generic [ref=f27e26]: "2"
+        - generic [ref=f27e27]: Médico
+      - listitem [ref=f27e28]:
+        - generic [ref=f27e29]: "3"
+        - generic [ref=f27e30]: Sintomas
+      - listitem [ref=f27e31]:
+        - generic [ref=f27e32]: "4"
+        - generic [ref=f27e33]: Avaliação
+      - listitem [ref=f27e34]:
+        - generic [ref=f27e35]: "5"
+        - generic [ref=f27e36]: Dados
+      - listitem [ref=f27e37]:
+        - generic [ref=f27e38]: "6"
+        - generic [ref=f27e39]: Finalização
+    - generic [ref=f27e40]:
+      - generic [ref=f27e41]:
+        - heading "Qual seu problema de saúde?" [level=3] [ref=f27e42]
+        - paragraph [ref=f27e43]: Selecione o motivo principal do seu atestado.
+      - generic [ref=f27e44]:
+        - button "Sintoma de coronavírus" [ref=f27e45] [cursor=pointer]
+        - button "Estresse" [ref=f27e50] [cursor=pointer]
+        - button "Enxaqueca" [ref=f27e55] [cursor=pointer]
+        - button "Dor nas costas" [ref=f27e60] [cursor=pointer]
+        - button "Cólica menstrual" [ref=f27e65] [cursor=pointer]
+        - button "Cistite" [ref=f27e70] [cursor=pointer]
+        - button "Outros" [ref=f27e75] [cursor=pointer]
+        - button "Resfriado / gripe" [ref=f27e80] [cursor=pointer]
+        - button "Gastroenterite" [ref=f27e85] [cursor=pointer]
+      - generic [ref=f27e90]:
+        - button "← Etapa Anterior" [ref=f27e91] [cursor=pointer]
+        - button "Próxima Etapa →" [disabled] [ref=f27e92]
+    - generic [ref=f27e93]:
+      - generic [ref=f27e94]: ♙ DADOS CRIPTOGRAFADOS
+      - generic [ref=f27e95]: ✓ VALIDADE EM TODO BRASIL
+      - generic [ref=f27e96]: ◷ EMISSÃO EM MINUTOS
+  - contentinfo [ref=f27e97]:
+    - generic [ref=f27e98]:
+      - generic [ref=f27e99]:
+        - link "Atestado Rápido" [ref=f27e100] [cursor=pointer]:
+          - /url: /
+        - paragraph [ref=f27e103]: A maior e mais segura plataforma de emissão de atestados médicos online do Brasil. Garantia de autenticidade e validade jurídica para sua tranquilidade.
+        - generic [ref=f27e104]:
+          - link "Facebook" [ref=f27e105] [cursor=pointer]:
+            - /url: https://www.facebook.com/atestadorapido
+          - link "Instagram" [ref=f27e107] [cursor=pointer]:
+            - /url: https://www.instagram.com/atestadorapido
+          - link "Twitter" [ref=f27e109] [cursor=pointer]:
+            - /url: https://twitter.com/atestadorapido
+      - generic [ref=f27e111]:
+        - heading "SERVIÇOS" [level=4] [ref=f27e112]
+        - navigation [ref=f27e113]:
+          - link "Solicitar Atestado" [ref=f27e114] [cursor=pointer]:
+            - /url: /solicitar
+          - link "Consultar Validade" [ref=f27e115] [cursor=pointer]:
+            - /url: /consultar
+          - link "Segunda Via" [ref=f27e116] [cursor=pointer]:
+            - /url: /consultar
+          - link "Telemedicina (Breve)" [ref=f27e117] [cursor=pointer]:
+            - /url: /sobre
+      - generic [ref=f27e118]:
+        - heading "EMPRESA" [level=4] [ref=f27e119]
+        - navigation [ref=f27e120]:
+          - link "Sobre Nós" [ref=f27e121] [cursor=pointer]:
+            - /url: /sobre
+          - link "Termos de Uso" [ref=f27e122] [cursor=pointer]:
+            - /url: /termos
+          - link "Privacidade" [ref=f27e123] [cursor=pointer]:
+            - /url: /privacidade
+          - link "Trabalhe Conosco" [ref=f27e124] [cursor=pointer]:
+            - /url: /trabalhe-conosco
+      - generic [ref=f27e125]:
+        - heading "SUPORTE" [level=4] [ref=f27e126]
+        - navigation [ref=f27e127]:
+          - link "Central de Ajuda" [ref=f27e128] [cursor=pointer]:
+            - /url: /ajuda
+          - link "FAQ" [ref=f27e129] [cursor=pointer]:
+            - /url: /ajuda#faq
+          - link "Contato" [ref=f27e130] [cursor=pointer]:
+            - /url: /contato
+          - link "contato@atestadorapido.com.br" [ref=f27e131] [cursor=pointer]:
+            - /url: mailto:contato@atestadorapido.com.br
+      - generic [ref=f27e132]:
+        - heading "Legal" [level=4] [ref=f27e133]
+        - link "Termos de Uso" [ref=f27e134] [cursor=pointer]:
+          - /url: /termos
+        - link "Política de Privacidade" [ref=f27e135] [cursor=pointer]:
+          - /url: /privacidade
+    - generic [ref=f27e136]:
+      - text: "© 2026 Atestado Rápido. Todos os direitos reservados. CNPJ: 00.000.000/0000-00"
+      - generic [ref=f27e137]: 100% SEGURO
+  - button "Voltar ao topo" [ref=f27e138] [cursor=pointer]

@@ -1,0 +1,230 @@
+- generic [ref=f19e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - generic [ref=f19e3]:
+    - banner [ref=f19e4]:
+      - generic [ref=f19e6]:
+        - link "Atestado Rápido" [ref=f19e7] [cursor=pointer]:
+          - /url: /
+        - button [ref=f19e13] [cursor=pointer]
+    - main [ref=f19e15]:
+      - generic [ref=f19e19]:
+        - generic [ref=f19e20]: 100% Seguro e Confidencial
+        - generic [ref=f19e24]:
+          - heading "Atestado Médico Online 24/7 em 5 minutos" [level=1] [ref=f19e25]
+          - paragraph [ref=f19e26]: Obtenha seu atestado médico agora por apenas R$ 29, simplesmente por meio de um questionário on-line em 5 minutos.
+        - list [ref=f19e27]:
+          - listitem [ref=f19e28]:
+            - generic [ref=f19e32]:
+              - text: Simples,
+              - strong [ref=f19e33]: rápido
+              - text: e confiável
+          - listitem [ref=f19e34]:
+            - generic [ref=f19e40]:
+              - strong [ref=f19e41]: 100% on-line
+              - text: sem consulta médica
+          - listitem [ref=f19e42]:
+            - strong [ref=f19e49]: Atestado Médico Assinado e Carimbo por Médicos Brasileiros com CRM Ativo!
+        - generic [ref=f19e50]:
+          - link "Solicitar Atestado" [ref=f19e51] [cursor=pointer]:
+            - /url: /solicitar
+          - link "Como funciona" [ref=f19e52] [cursor=pointer]:
+            - /url: /#como-funciona
+      - generic [ref=f19e54]:
+        - generic [ref=f19e55]:
+          - text: Processo Simplificado
+          - heading "Como Funciona o Atestado Médico Online" [level=2] [ref=f19e56]
+          - paragraph [ref=f19e57]: Obtenha seu atestado médico em apenas 3 passos simples, de forma rápida e segura.
+        - generic [ref=f19e59]:
+          - generic [ref=f19e60]:
+            - generic [ref=f19e61]: "01"
+            - heading "Preencha o Questionário" [level=3] [ref=f19e67]
+            - paragraph [ref=f19e68]: Responda a um breve questionário sobre seus sintomas e condição de saúde. O processo é rápido e intuitivo.
+          - generic [ref=f19e69]:
+            - generic [ref=f19e70]: "02"
+            - heading "Avaliação Médica" [level=3] [ref=f19e77]
+            - paragraph [ref=f19e78]: Nossa equipe médica qualificada avaliará suas informações e, se apropriado, emitirá seu atestado médico digital.
+          - generic [ref=f19e79]:
+            - generic [ref=f19e80]: "03"
+            - heading "Baixe seu Atestado" [level=3] [ref=f19e86]
+            - paragraph [ref=f19e87]: Seu atestado médico digital estará disponível para download em até 5 minutos, em formato PDF, devidamente Atestado Médico Assinado e Carimbo por Médicos Brasileiros com CRM Ativo!
+      - generic [ref=f19e89]:
+        - generic [ref=f19e90]:
+          - text: Nossos Diferenciais
+          - heading "Por que escolher nosso serviço de atestado médico online?" [level=2] [ref=f19e91]
+          - paragraph [ref=f19e92]: Oferecemos uma solução prática, segura e econômica para obter seu atestado médico sem complicações.
+        - generic [ref=f19e93]:
+          - generic [ref=f19e95]:
+            - heading "Rápido e Conveniente" [level=3] [ref=f19e100]
+            - paragraph [ref=f19e101]: Obtenha seu atestado médico em apenas 5 minutos, sem sair de casa ou enfrentar filas.
+          - generic [ref=f19e103]:
+            - heading "100% Online" [level=3] [ref=f19e109]
+            - paragraph [ref=f19e110]: Todo o processo é realizado digitalmente, sem necessidade de consulta presencial ou deslocamento.
+          - generic [ref=f19e112]:
+            - heading "Seguro e Legal" [level=3] [ref=f19e116]
+            - paragraph [ref=f19e117]: Atestados emitidos por médicos licenciados, devidamente assinados e carimbados, com validade legal.
+          - generic [ref=f19e119]:
+            - heading "Preço Acessível" [level=3] [ref=f19e123]
+            - paragraph [ref=f19e124]: Valor fixo de R$ 29,00, sem taxas adicionais ou surpresas, muito mais econômico que uma consulta tradicional.
+          - generic [ref=f19e126]:
+            - heading "Atendimento 24/7" [level=3] [ref=f19e130]
+            - paragraph [ref=f19e131]: Disponível todos os dias da semana, 24 horas por dia, incluindo finais de semana e feriados.
+          - generic [ref=f19e133]:
+            - heading "Garantia de Aceitação" [level=3] [ref=f19e137]
+            - paragraph [ref=f19e138]: Se o seu atestado não for aceito pelo empregador, devolvemos seu dinheiro ou oferecemos um novo atestado gratuitamente.
+      - generic [ref=f19e140]:
+        - generic [ref=f19e141]:
+          - img "Badge do Google com avaliações 5 estrelas do Atestado Rápido" [ref=f19e143]
+          - heading "Avaliações dos nossos clientes" [level=2] [ref=f19e144]
+        - generic [ref=f19e145]:
+          - generic [ref=f19e146]:
+            - generic [ref=f19e147] [cursor=pointer]
+            - generic [ref=f19e148] [cursor=pointer]
+            - generic [ref=f19e149] [cursor=pointer]
+            - generic [ref=f19e150] [cursor=pointer]
+            - generic [ref=f19e151] [cursor=pointer]
+            - generic [ref=f19e152] [cursor=pointer]
+            - generic [ref=f19e153] [cursor=pointer]
+            - generic [ref=f19e154] [cursor=pointer]
+          - button "Anterior" [ref=f19e155] [cursor=pointer]
+          - button "Próximo" [ref=f19e158] [cursor=pointer]
+          - generic [ref=f19e162]:
+            - generic [ref=f19e165]:
+              - paragraph [ref=f19e177]: "\"Excelente alternativa para quem não pode se deslocar até uma clínica. Processo seguro e documento aceito sem problemas pelo meu empregador.\""
+              - generic [ref=f19e178]:
+                - generic [ref=f19e179]: Roberto Almeida
+                - generic [ref=f19e180]: há 2 semanas
+            - generic [ref=f19e185]:
+              - paragraph [ref=f19e197]: "\"Fiquei surpresa com a rapidez. Em menos de 10 minutos já estava com o PDF em mãos. Muito prático e confiável!\""
+              - generic [ref=f19e198]:
+                - generic [ref=f19e199]: Ana Beatriz Costa
+                - generic [ref=f19e200]: há 1 semana
+            - generic [ref=f19e205]:
+              - paragraph [ref=f19e217]: "\"O suporte via WhatsApp foi muito atencioso quando tive uma dúvida sobre o QR Code. O atestado é totalmente oficial.\""
+              - generic [ref=f19e218]:
+                - generic [ref=f19e219]: Marcos Oliveira
+                - generic [ref=f19e220]: há 3 dias
+            - generic [ref=f19e225]:
+              - paragraph [ref=f19e237]: "\"Sistema intuitivo e muito rápido. Salvou meu dia pois estava com muita febre e não conseguia dirigir até o hospital.\""
+              - generic [ref=f19e238]:
+                - generic [ref=f19e239]: Juliana Mendes
+                - generic [ref=f19e240]: há 5 dias
+            - generic [ref=f19e245]:
+              - paragraph [ref=f19e257]: "\"Preço justo pela conveniência. O documento vem com assinatura digital ICP-Brasil, o que dá total segurança jurídica.\""
+              - generic [ref=f19e258]:
+                - generic [ref=f19e259]: Ricardo Souza
+                - generic [ref=f19e260]: há 4 dias
+            - generic [ref=f19e265]:
+              - paragraph [ref=f19e277]: "\"Segunda vez que utilizo e o padrão continua alto. Recomendo para quem busca agilidade e seriedade.\""
+              - generic [ref=f19e278]:
+                - generic [ref=f19e279]: Carla Ferreira
+                - generic [ref=f19e280]: há 6 dias
+            - generic [ref=f19e285]:
+              - paragraph [ref=f19e297]: "\"Muito melhor que ficar horas em uma sala de espera. O médico foi muito criterioso na avaliação do questionário.\""
+              - generic [ref=f19e298]:
+                - generic [ref=f19e299]: Fernando Lima
+                - generic [ref=f19e300]: há 2 dias
+            - generic [ref=f19e305]:
+              - paragraph [ref=f19e317]: "\"Rápido, fácil e seguro. O atestado foi validado pela empresa imediatamente através do código de verificação.\""
+              - generic [ref=f19e318]:
+                - generic [ref=f19e319]: Patrícia Gomes
+                - generic [ref=f19e320]: há 1 dia
+      - generic [ref=f19e324]:
+        - generic [ref=f19e325]:
+          - text: Dúvidas?
+          - heading "Perguntas Frequentes" [level=2] [ref=f19e326]
+          - paragraph [ref=f19e327]: Tire suas dúvidas sobre o serviço de atestado médico online
+        - generic [ref=f19e329]:
+          - heading [level=3] [ref=f19e331]:
+            - button "O atestado médico online é válido legalmente?" [ref=f19e332] [cursor=pointer]
+          - heading [level=3] [ref=f19e336]:
+            - button "Quanto tempo leva para receber o atestado médico online?" [ref=f19e337] [cursor=pointer]
+          - heading [level=3] [ref=f19e341]:
+            - button "Por quanto tempo posso me afastar com o atestado médico online?" [ref=f19e342] [cursor=pointer]
+          - heading [level=3] [ref=f19e346]:
+            - button "E se meu empregador não aceitar o atestado médico online?" [ref=f19e347] [cursor=pointer]
+          - heading [level=3] [ref=f19e351]:
+            - button "Preciso fazer uma consulta por vídeo para conseguir um atestado online?" [ref=f19e352] [cursor=pointer]
+          - heading [level=3] [ref=f19e356]:
+            - button "Como funciona o pagamento para atestado médico online?" [ref=f19e357] [cursor=pointer]
+          - heading [level=3] [ref=f19e361]:
+            - button "Posso pagar o atestado médico online com boleto bancário?" [ref=f19e362] [cursor=pointer]
+          - heading [level=3] [ref=f19e366]:
+            - button "Como funciona a política de reembolso para atestado médico online?" [ref=f19e367] [cursor=pointer]
+          - heading [level=3] [ref=f19e371]:
+            - button "Quem são os médicos que emitem os atestados online?" [ref=f19e372] [cursor=pointer]
+          - heading [level=3] [ref=f19e376]:
+            - button "Os médicos que emitem atestados online são licenciados?" [ref=f19e377] [cursor=pointer]
+          - heading [level=3] [ref=f19e381]:
+            - button "O atestado médico online serve para justificar faltas em qualquer situação?" [ref=f19e382] [cursor=pointer]
+          - heading [level=3] [ref=f19e386]:
+            - button "Como funciona o processo de emissão do atestado médico online?" [ref=f19e387] [cursor=pointer]
+          - heading [level=3] [ref=f19e391]:
+            - button "Meus dados estão seguros ao solicitar um atestado médico online?" [ref=f19e392] [cursor=pointer]
+          - heading [level=3] [ref=f19e396]:
+            - button "Posso solicitar atestado médico online para outra pessoa?" [ref=f19e397] [cursor=pointer]
+          - heading [level=3] [ref=f19e401]:
+            - button "O serviço de atestado médico online está disponível 24 horas por dia?" [ref=f19e402] [cursor=pointer]
+          - heading [level=3] [ref=f19e406]:
+            - button "Como conseguir um atestado médico no Brasil?" [ref=f19e407] [cursor=pointer]
+          - heading [level=3] [ref=f19e411]:
+            - button "O que diz a lei sobre o atestado médico no Brasil?" [ref=f19e412] [cursor=pointer]
+    - contentinfo [ref=f19e415]:
+      - generic [ref=f19e416]:
+        - generic [ref=f19e417]:
+          - generic [ref=f19e418]:
+            - link "Atestado Rápido" [ref=f19e419] [cursor=pointer]:
+              - /url: /
+            - paragraph [ref=f19e425]: A maior e mais segura plataforma de emissão de atestados médicos online do Brasil. Garantia de autenticidade e validade jurídica para sua tranquilidade.
+            - generic [ref=f19e426]:
+              - link [ref=f19e427] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f19e430] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f19e434] [cursor=pointer]:
+                - /url: "#"
+          - generic [ref=f19e437]:
+            - heading "Serviços" [level=4] [ref=f19e438]
+            - navigation [ref=f19e439]:
+              - link "Solicitar Atestado" [ref=f19e440] [cursor=pointer]:
+                - /url: /solicitar
+              - link "Consultar Validade" [ref=f19e441] [cursor=pointer]:
+                - /url: /consultar
+              - link "Segunda Via" [ref=f19e442] [cursor=pointer]:
+                - /url: /
+              - link "Telemedicina (Breve)" [ref=f19e443]:
+                - /url: /
+          - generic [ref=f19e444]:
+            - heading "Empresa" [level=4] [ref=f19e445]
+            - navigation [ref=f19e446]:
+              - link "Sobre Nós" [ref=f19e447] [cursor=pointer]:
+                - /url: /sobre
+              - link "Termos de Uso" [ref=f19e448] [cursor=pointer]:
+                - /url: /termos
+              - link "Privacidade" [ref=f19e449] [cursor=pointer]:
+                - /url: /privacidade
+              - link "Trabalhe Conosco" [ref=f19e450] [cursor=pointer]:
+                - /url: /trabalhe-conosco
+          - generic [ref=f19e451]:
+            - heading "Suporte" [level=4] [ref=f19e452]
+            - navigation [ref=f19e453]:
+              - link "Central de Ajuda" [ref=f19e454] [cursor=pointer]:
+                - /url: /ajuda
+              - link "FAQ" [ref=f19e455] [cursor=pointer]:
+                - /url: /#faq
+              - link "Contato" [ref=f19e456] [cursor=pointer]:
+                - /url: /contato
+              - link "contato@atestadorapido.com.br" [ref=f19e457] [cursor=pointer]:
+                - /url: mailto:contato@atestadorapido.com.br
+        - generic [ref=f19e459]:
+          - heading "Legal" [level=4] [ref=f19e460]
+          - generic [ref=f19e461]:
+            - link "Termos de Uso" [ref=f19e462] [cursor=pointer]:
+              - /url: /termos
+            - link "Política de Privacidade" [ref=f19e463] [cursor=pointer]:
+              - /url: /privacidade
+        - generic [ref=f19e464]:
+          - paragraph [ref=f19e465]: "© 2026 Atestado Rápido. Todos os direitos reservados. CNPJ: 00.000.000/0000-00"
+          - generic [ref=f19e466]: 100% SEGURO
+      - button "Voltar ao topo" [ref=f19e472] [cursor=pointer]

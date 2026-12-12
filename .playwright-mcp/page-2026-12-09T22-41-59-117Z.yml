@@ -1,0 +1,118 @@
+- generic [ref=f25e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - generic [ref=f25e3]:
+    - banner [ref=f25e4]:
+      - generic [ref=f25e6]:
+        - link "Atestado Rápido" [ref=f25e7] [cursor=pointer]:
+          - /url: /
+        - button [ref=f25e13] [cursor=pointer]
+    - main [ref=f25e15]:
+      - generic [ref=f25e17]:
+        - generic [ref=f25e18]:
+          - generic [ref=f25e19]:
+            - link "Voltar para Início" [ref=f25e20] [cursor=pointer]:
+              - /url: /
+            - heading "Solicitação Expressa" [level=1] [ref=f25e23]
+          - generic [ref=f25e24]: Ambiente 100% Seguro
+        - generic [ref=f25e32]:
+          - generic [ref=f25e34]:
+            - generic [ref=f25e35]: "1"
+            - generic [ref=f25e37]: Problema
+          - generic [ref=f25e38]:
+            - generic [ref=f25e39]: "2"
+            - generic [ref=f25e41]: Médico
+          - generic [ref=f25e42]:
+            - generic [ref=f25e43]: "3"
+            - generic [ref=f25e45]: Sintomas
+          - generic [ref=f25e46]:
+            - generic [ref=f25e47]: "4"
+            - generic [ref=f25e49]: Avaliação
+          - generic [ref=f25e50]:
+            - generic [ref=f25e51]: "5"
+            - generic [ref=f25e53]: Dados
+          - generic [ref=f25e54]:
+            - generic [ref=f25e55]: "6"
+            - generic [ref=f25e57]: Finalização
+        - generic [ref=f25e58]:
+          - generic [ref=f25e60]:
+            - generic [ref=f25e62]:
+              - generic [ref=f25e63]:
+                - heading "Qual seu problema de saúde?" [level=3] [ref=f25e64]
+                - paragraph [ref=f25e65]: Selecione o motivo principal do seu atestado.
+              - generic [ref=f25e66]:
+                - heading "Sintoma de coronavírus" [level=4] [ref=f25e149] [cursor=pointer]
+                - heading "Estresse" [level=4] [ref=f25e157] [cursor=pointer]
+                - heading "Enxaqueca" [level=4] [ref=f25e173] [cursor=pointer]
+                - heading "Dor nas costas" [level=4] [ref=f25e181] [cursor=pointer]
+                - heading "Cólica menstrual" [level=4] [ref=f25e190] [cursor=pointer]
+                - heading "Cistite" [level=4] [ref=f25e198] [cursor=pointer]
+                - heading "Outros" [level=4] [ref=f25e206] [cursor=pointer]
+                - heading "Resfriado / gripe" [level=4] [ref=f25e214] [cursor=pointer]
+                - heading "Gastroenterite" [level=4] [ref=f25e222] [cursor=pointer]
+            - generic [ref=f25e70]:
+              - button "Etapa Anterior" [disabled]
+              - button "Próxima Etapa" [disabled]
+          - generic [ref=f25e71]:
+            - generic [ref=f25e72]: Dados Criptografados
+            - generic [ref=f25e76]: Validade em todo Brasil
+            - generic [ref=f25e79]: Emissão em minutos
+    - contentinfo [ref=f25e83]:
+      - generic [ref=f25e84]:
+        - generic [ref=f25e85]:
+          - generic [ref=f25e86]:
+            - link "Atestado Rápido" [ref=f25e87] [cursor=pointer]:
+              - /url: /
+            - paragraph [ref=f25e93]: A maior e mais segura plataforma de emissão de atestados médicos online do Brasil. Garantia de autenticidade e validade jurídica para sua tranquilidade.
+            - generic [ref=f25e94]:
+              - link [ref=f25e95] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f25e98] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f25e102] [cursor=pointer]:
+                - /url: "#"
+          - generic [ref=f25e105]:
+            - heading "Serviços" [level=4] [ref=f25e106]
+            - navigation [ref=f25e107]:
+              - link "Solicitar Atestado" [ref=f25e108] [cursor=pointer]:
+                - /url: /solicitar
+              - link "Consultar Validade" [ref=f25e109] [cursor=pointer]:
+                - /url: /consultar
+              - link "Segunda Via" [ref=f25e110] [cursor=pointer]:
+                - /url: /solicitar
+              - link "Telemedicina (Breve)" [ref=f25e111]:
+                - /url: /solicitar
+          - generic [ref=f25e112]:
+            - heading "Empresa" [level=4] [ref=f25e113]
+            - navigation [ref=f25e114]:
+              - link "Sobre Nós" [ref=f25e115] [cursor=pointer]:
+                - /url: /sobre
+              - link "Termos de Uso" [ref=f25e116] [cursor=pointer]:
+                - /url: /termos
+              - link "Privacidade" [ref=f25e117] [cursor=pointer]:
+                - /url: /privacidade
+              - link "Trabalhe Conosco" [ref=f25e118] [cursor=pointer]:
+                - /url: /trabalhe-conosco
+          - generic [ref=f25e119]:
+            - heading "Suporte" [level=4] [ref=f25e120]
+            - navigation [ref=f25e121]:
+              - link "Central de Ajuda" [ref=f25e122] [cursor=pointer]:
+                - /url: /ajuda
+              - link "FAQ" [ref=f25e123] [cursor=pointer]:
+                - /url: /#faq
+              - link "Contato" [ref=f25e124] [cursor=pointer]:
+                - /url: /contato
+              - link "contato@atestadorapido.com.br" [ref=f25e125] [cursor=pointer]:
+                - /url: mailto:contato@atestadorapido.com.br
+        - generic [ref=f25e127]:
+          - heading "Legal" [level=4] [ref=f25e128]
+          - generic [ref=f25e129]:
+            - link "Termos de Uso" [ref=f25e130] [cursor=pointer]:
+              - /url: /termos
+            - link "Política de Privacidade" [ref=f25e131] [cursor=pointer]:
+              - /url: /privacidade
+        - generic [ref=f25e132]:
+          - paragraph [ref=f25e133]: "© 2026 Atestado Rápido. Todos os direitos reservados. CNPJ: 00.000.000/0000-00"
+          - generic [ref=f25e134]: 100% SEGURO
+      - button "Voltar ao topo" [ref=f25e140] [cursor=pointer]

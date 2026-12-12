@@ -1,0 +1,2 @@
+[     314ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://vgqeehfsvsnmxwkenvij.supabase.co/rest/v1/gtm_settings?select=*:1
+[     315ms] [ERROR] Erro ao buscar configurações do GTM: {code: PGRST205, details: null, hint: Perhaps you meant the table 'public.gateway_settings', message: Could not find the table 'public.gtm_settings' in the schema cache} @ https://www.atestadomedico.org/assets/index-D9c6lUdr.js:497

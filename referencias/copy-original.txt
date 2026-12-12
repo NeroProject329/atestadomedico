@@ -1,0 +1,441 @@
+=== Navegação e rodapé ===
+L5625: Atestado Rápido
+L5632: Início
+L5636: Consultar Validade
+L5640: Sobre Nós
+L5650: Consultar
+L5657: Solicitar Agora
+L5677: Início
+L5682: Consultar Validade
+L5687: Sobre Nós
+L5697: Consultar
+L5705: Solicitar Atestado
+L5740: Atestado Rápido
+L5744: A maior e mais segura plataforma de emissão de atestados médicos online do Brasil. Garantia de autenticidade e validade jurídica para sua tranquilidade.
+L5770: Serviços
+L5776: Solicitar Atestado
+L5780: Consultar Validade
+L5784: Segunda Via
+L5788: Telemedicina (Breve)
+L5794: Empresa
+L5800: Sobre Nós
+L5804: Termos de Uso
+L5808: Privacidade
+L5812: Trabalhe Conosco
+L5818: Suporte
+L5824: Central de Ajuda
+L5828: FAQ
+L5832: Contato
+L5836: contato@atestadorapido.com.br
+L5845: Legal
+L5851: Termos de Uso
+L5855: Política de Privacidade
+L5863: © 
+L5863:  Atestado Rápido. Todos os direitos reservados. CNPJ: 00.000.000/0000-00
+L5868: 100% SEGURO
+L5884: aria-label
+L5884: Voltar ao topo
+
+=== Página inicial — apresentação e diferenciais ===
+L5906: 100% Seguro e Confidencial
+L5915: Atestado Médico Online 
+L5917: 24/7 em 5 minutos
+L5924: Obtenha seu atestado médico agora por apenas 
+L5926: R$ 29
+L5927: , simplesmente por meio de um questionário on-line em 
+L5929: 5 minutos
+L5930: .
+L5945: Simples, 
+L5947: rápido
+L5948:  e confiável
+L5960: 100% on-line
+L5961:  sem consulta médica
+L5973: Atestado Médico Assinado e Carimbo por Médicos Brasileiros com CRM Ativo!
+L5988: Solicitar Atestado
+L5999: Como funciona
+L6012: Médico profissional sorrindo com confiança, representando o serviço de atestado médico online do Atestado Rápido
+L6030: Verificado
+L6033: CRM Ativo
+L6080: Rápido e Conveniente
+L6081: Obtenha seu atestado médico em apenas 5 minutos, sem sair de casa ou enfrentar filas.
+L6084: 100% Online
+L6085: Todo o processo é realizado digitalmente, sem necessidade de consulta presencial ou deslocamento.
+L6088: Seguro e Legal
+L6089: Atestados emitidos por médicos licenciados, devidamente assinados e carimbados, com validade legal.
+L6092: Preço Acessível
+L6093: Valor fixo de R$ 29,00, sem taxas adicionais ou surpresas, muito mais econômico que uma consulta tradicional.
+L6096: Atendimento 24/7
+L6097: Disponível todos os dias da semana, 24 horas por dia, incluindo finais de semana e feriados.
+L6100: Garantia de Aceitação
+L6101: Se o seu atestado não for aceito pelo empregador, devolvemos seu dinheiro ou oferecemos um novo atestado gratuitamente.
+L6112: Nossos Diferenciais
+L6115: Por que escolher nosso serviço de atestado médico online?
+L6118: Oferecemos uma solução prática, segura e econômica para obter seu atestado médico sem complicações.
+
+=== Como funciona e avaliações ===
+L6147: Preencha o Questionário
+L6148: Responda a um breve questionário sobre seus sintomas e condição de saúde. O processo é rápido e intuitivo.
+L6152: Avaliação Médica
+L6153: Nossa equipe médica qualificada avaliará suas informações e, se apropriado, emitirá seu atestado médico digital.
+L6157: Baixe seu Atestado
+L6158: Seu atestado médico digital estará disponível para download em até 5 minutos, em formato PDF, devidamente Atestado Médico Assinado e Carimbo por Médicos Brasileiros com CRM Ativo!
+L6170: Processo Simplificado
+L6173: Como Funciona o Atestado Médico Online
+L6176: Obtenha seu atestado médico em apenas 
+L6178: 3 passos simples
+L6179: , de forma 
+L6181: rápida e segura
+L6182: .
+L6217: Roberto Almeida
+L6218: há 2 semanas
+L6220: Excelente alternativa para quem não pode se deslocar até uma clínica. Processo seguro e documento aceito sem problemas pelo meu empregador.
+L6222: Ana Beatriz Costa
+L6223: há 1 semana
+L6225: Fiquei surpresa com a rapidez. Em menos de 10 minutos já estava com o PDF em mãos. Muito prático e confiável!
+L6227: Marcos Oliveira
+L6228: há 3 dias
+L6230: O suporte via WhatsApp foi muito atencioso quando tive uma dúvida sobre o QR Code. O atestado é totalmente oficial.
+L6232: Juliana Mendes
+L6233: há 5 dias
+L6235: Sistema intuitivo e muito rápido. Salvou meu dia pois estava com muita febre e não conseguia dirigir até o hospital.
+L6237: Ricardo Souza
+L6238: há 4 dias
+L6240: Preço justo pela conveniência. O documento vem com assinatura digital ICP-Brasil, o que dá total segurança jurídica.
+L6242: Carla Ferreira
+L6243: há 6 dias
+L6245: Segunda vez que utilizo e o padrão continua alto. Recomendo para quem busca agilidade e seriedade.
+L6247: Fernando Lima
+L6248: há 2 dias
+L6250: Muito melhor que ficar horas em uma sala de espera. O médico foi muito criterioso na avaliação do questionário.
+L6252: Patrícia Gomes
+L6253: há 1 dia
+L6255: Rápido, fácil e seguro. O atestado foi validado pela empresa imediatamente através do código de verificação.
+L6281: Badge do Google com avaliações 5 estrelas do Atestado Rápido
+L6289: Avaliações dos nossos clientes
+L6302: aria-label
+L6302: Anterior
+L6309: aria-label
+L6309: Próximo
+L6333: "
+L6333: "
+
+=== Perguntas frequentes ===
+L6756: O atestado médico online é válido legalmente?
+L6757: Sim, o atestado médico digital é válido legalmente em todo o território nacional, conforme a Resolução CFM nº 2.299/21. Ele possui assinatura digital com certificado ICP-Brasil, garantindo sua autenticidade e validade jurídica para fins trabalhistas e estudantis.
+L6759: Quanto tempo leva para receber o atestado médico online?
+L6760: O processo é muito rápido. Após o preenchimento do questionário e aprovação médica, o documento é emitido em cerca de 5 a 10 minutos e enviado diretamente para o seu e-mail ou WhatsApp.
+L6762: Por quanto tempo posso me afastar com o atestado médico online?
+L6763: O período de afastamento depende da avaliação médica e dos sintomas relatados. Nossos médicos podem emitir atestados de horas ou dias, conforme a necessidade clínica de cada caso.
+L6765: E se meu empregador não aceitar o atestado médico online?
+L6766: Por lei, as empresas são obrigadas a aceitar atestados médicos digitais válidos, desde que contenham a assinatura digital certificada. Caso haja recusa indevida, nosso suporte jurídico pode orientar sobre como proceder.
+L6768: Preciso fazer uma consulta por vídeo para conseguir um atestado online?
+L6769: Nem sempre. Em muitos casos, a avaliação pode ser feita através de telemedicina assíncrona (questionário detalhado), conforme permitido pela legislação vigente. Se o médico julgar necessário, uma videochamada poderá ser solicitada.
+L6771: Como funciona o pagamento para atestado médico online?
+L6772: O pagamento é realizado de forma segura através do nosso site, aceitando cartões de crédito, débito e PIX. O valor é único e cobre todo o processo de avaliação e emissão do documento.
+L6774: Posso pagar o atestado médico online com boleto bancário?
+L6775: Verifique as opções de pagamento disponíveis no momento da solicitação. Geralmente priorizamos PIX e cartão para garantir a agilidade no atendimento, já que boletos podem levar dias para compensar.
+L6777: Como funciona a política de reembolso para atestado médico online?
+L6778: Caso o médico avalie que não há necessidade de emissão de atestado após a análise, ou se houver algum problema técnico impeditivo, garantimos o reembolso integral do valor pago.
+L6780: Quem são os médicos que emitem os atestados online?
+L6781: Trabalhamos apenas com médicos devidamente registrados no Conselho Regional de Medicina (CRM), com especialidades variadas para atender diferentes tipos de sintomas e necessidades.
+L6783: Os médicos que emitem atestados online são licenciados?
+L6784: Sim, todos os profissionais da nossa plataforma possuem registro ativo no CRM e certificação digital para assinar documentos médicos com validade legal.
+L6786: O atestado médico online serve para justificar faltas em qualquer situação?
+L6787: Serve para justificar faltas por motivos de saúde. Ele não deve ser utilizado para fins estéticos ou situações que não envolvam incapacidade laboral ou escolar.
+L6789: Como funciona o processo de emissão do atestado médico online?
+L6790: 1. Você preenche um formulário de triagem. 2. Realiza o pagamento. 3. Um médico analisa seu caso. 4. Se aprovado, o atestado é assinado digitalmente e enviado para você.
+L6792: Meus dados estão seguros ao solicitar um atestado médico online?
+L6793: Sim, seguimos rigorosamente a Lei Geral de Proteção de Dados (LGPD) e utilizamos criptografia de ponta a ponta para proteger suas informações médicas e pessoais.
+L6795: Posso solicitar atestado médico online para outra pessoa?
+L6796: Sim, é possível solicitar para dependentes (como filhos ou idosos), desde que você seja o responsável legal e forneça as informações corretas do paciente durante o cadastro.
+L6798: O serviço de atestado médico online está disponível 24 horas por dia?
+L6799: Sim, nossa plataforma funciona 24/7. Temos médicos de plantão para avaliar solicitações a qualquer hora do dia ou da noite, incluindo finais de semana e feriados.
+L6801: Como conseguir um atestado médico no Brasil?
+L6802: Você pode obter através de consulta presencial (SUS ou particular) ou via telemedicina. Nossa plataforma facilita esse acesso de forma 100% digital e legalizada.
+L6804: O que diz a lei sobre o atestado médico no Brasil?
+L6805: A lei garante o direito ao atestado médico para justificar ausências por motivo de doença. A Portaria do Ministério da Saúde e resoluções do CFM regulamentam a emissão digital, garantindo sua validade.
+L6816: Dúvidas?
+L6819: Perguntas Frequentes
+L6822: Tire suas dúvidas sobre o serviço de atestado médico online
+L6847: Atestado Rápido
+L6848: Atestado médico online 24/7 em 5 minutos. Documentos assinados digitalmente por médicos com CRM ativo. Válido legalmente em todo território nacional.
+
+=== Problema, diagnóstico, sintomas e avaliação ===
+L9014: Febre
+L9014: Náusea
+L9014: Diarreia
+L9014: Tosse sem catarro
+L9014: Tosse com catarro
+L9014: Mal-estar
+L9014: Fadiga
+L9014: Pressão arterial elevada
+L9014: O corpo não pode se mover livremente
+L9014: Evento estressante na vida
+L9014: Distúrbio do sono
+L9023: Hoje
+L9026: Ontem
+L9029: Anteontem
+L9032: Há 7 dias
+L9062: Qual seu problema de saúde?
+L9065: Selecione o motivo principal do seu atestado.
+L9073: Carregando opções...
+L9099: Diagnóstico Prévio
+L9102: Informação importante para o médico avaliador.
+L9110: Um médico já te diagnosticou esta doença pessoalmente?*
+L9113: Sim
+L9113: Não
+L9113: Talvez
+L9129: Seus Sintomas
+L9132: Escolha os sintomas que você está sentindo no momento.
+L9148: Detalhes Finais
+L9151: Informações sobre o início dos sintomas e período desejado.
+L9157: Outros sintomas ou detalhes que gostaria de mencionar?
+L9159: Descreva aqui outros sintomas ou detalhes importantes...
+L9171: Quando começaram os sintomas?
+L9199: Personalizado
+L9207: Por quantos dias você precisa do atestado?
+L9223: O período final de afastamento será definido pelo médico após a avaliação do seu caso clínico.
+L9230: Hospital de Preferência (Opcional)
+L9255: Não encontrou o hospital que deseja?
+L9257: Escreva o nome do hospital que deseja aqui
+
+=== Dados pessoais ===
+L9509: Informe seus dados pessoais
+L9512: Essas informações serão usadas para gerar seu atestado médico.
+L9520: CPF
+L9525: 000.000.000-00
+L9544: Nome Completo
+L9547: Digite seu nome completo
+L9558: E-mail
+L9562: seu@email.com
+L9573: Telefone 
+L9575: *
+L9580: (00) 00000-0000
+L9590: Seu telefone será usado para comunicação sobre o atestado
+L9598: Cidade 
+L9600: *
+L9604: São Paulo
+L9616: Estado 
+L9618: *
+L9630: Selecione
+L9635:  - 
+
+=== Categorias e finalização ===
+L10069: Resfriado / gripe
+L10070: Gastroenterite
+L10071: Sintoma de coronavírus
+L10072: Estresse
+L10073: Enxaqueca
+L10074: Dor nas costas
+L10075: Cólica menstrual
+L10076: Cistite
+L10077: Outros
+L10107: Olá, 
+L10107: !
+L10110: Estamos quase lá! Confira os detalhes do seu atestado antes de finalizar.
+L10118: ⚡
+L10119:  Adicione ao seu pedido
+L10137: 📄 Incluir CID no atestado
+L10140: +R$ 9,99
+L10144: Código internacional da doença (CID-10). Recomendado para INSS, empresas grandes e perícias.
+L10162: 🔒 Verificação Digital com QR Code
+L10165: +R$ 9,99
+L10169: QR Code que permite à empresa verificar a autenticidade online. Ideal para RH rigoroso.
+L10189: 📋 Pacote 3 Atestados
+L10192: Economize R$ 19!
+L10196: +R$ 39,00
+L10200: Compre 3 atestados pelo preço de 2. Os créditos ficam salvos na sua conta para usar quando precisar.
+L10209: Resumo do Pedido
+L10224: Hospital Selecionado
+L10235: Atestado Médico - 
+L10238:  • Inclui CID
+L10238:  • Inclui QR Code
+L10241: R$ 
+L10248: Inclusão de CID-10
+L10250: R$ 
+L10257: QR Code de Autenticidade
+L10259: R$ 
+L10266: Pacote +2 Créditos Extras
+L10268: R$ 
+L10276: Total:
+L10279: R$ 
+L10293: 📍
+L10299: Emissão Local (Hospitais de 
+L10299: )
+L10302: Seu atestado é emitido e assinado digitalmente em minutos por unidades de saúde parceiras próximas a você.
+L10310: Forma de Pagamento
+L10323: Pix
+L10326: Liberação Imediata
+L10341: Concordo com os 
+L10344: Termos de Uso
+L10345:  e 
+L10348: Política de Privacidade
+L10359: Estou ciente de que o atendimento é realizado por Médicos brasileiros com CRM ativo e que, caso o atestado não seja aceito, terei direito ao reembolso integral do valor pago.
+L10371: Processando sua solicitação...
+L10373: Finalizar Pedido
+L10380: Ao clicar em "Finalizar Pedido", você concorda em pagar o valor de R$ 
+L10382:  pelo atestado médico online via Pix. O atestado estará disponível no sistema do site em até 5 minutos após a confirmação do pagamento, avaliado por Médicos brasileiros com CRM ativo de plantão. Você poderá baixar o PDF do atestado diretamente do site assim que o pagamento for confirmado.
+
+=== Navegação das etapas e mensagens ===
+L10781: Problema
+L10781: Médico
+L10781: Sintomas
+L10781: Avaliação
+L10781: Dados
+L10781: Finalização
+L10851: Atenção
+L10852: Você precisa concordar com os termos para continuar.
+L10932: Erro ao processar pagamento
+L10957: Voltar para Início
+L10960: Solicitação Expressa
+L10968: Ambiente 100% Seguro
+L11016: Etapa Anterior
+L11021: Próxima Etapa
+L11033: Dados Criptografados
+
+=== Pagamento e comprovante ===
+L11785: Erro
+L11786: Não foi possível carregar os dados do pedido.
+L11797: Código copiado!
+L11798: Cole o código no app do seu banco para pagar.
+L11803: Erro
+L11804: Não foi possível copiar o código.
+L11817: Pagamento confirmado!
+L11818: Redirecionando para a oferta de prioridade...
+L11829: Pagamento pendente
+L11830: O pagamento ainda não foi confirmado. Tente novamente em alguns instantes.
+L11835: Erro
+L11836: Não foi possível verificar o pagamento. Tente novamente.
+L11848: Campos obrigatórios
+L11849: Por favor, preencha o telefone e selecione o arquivo do comprovante.
+L11864: Comprovante enviado!
+L11865: Redirecionando para as próximas etapas...
+L11878: Erro no envio
+L11879: Não foi possível enviar o comprovante. Tente novamente.
+L11912: Pagamento Confirmado!
+L11915: Seu pagamento foi processado. Clique para ver a oferta de prioridade e acessar seu atestado.
+L11927: Continuar para oferta de prioridade
+L11946: Voltar
+L11955: Finalize seu Pagamento
+L11958: Escaneie o QR Code ou copie o código PIX para pagar
+L11966: Valor Total:
+L11969: R$ 
+L11975: Pedido: 
+L11975: ...
+L11985: Escaneie o QR Code com o app do seu banco
+L11990: QR Code PIX
+L11997: QR Code PIX
+L12008: QR Code PIX
+L12023: QR Code não disponível
+L12032: Código PIX (Copia e Cola)
+L12055: 📍
+L12059: Seu atestado é emitido por hospitais parceiros em sua região. A assinatura digital tem validade jurídica.
+L12067: Como pagar:
+L12071: Abra o app do seu banco
+L12073: Escaneie o QR Code ou cole o código PIX
+L12075: Confirme o pagamento
+L12077: Aguarde a confirmação automática
+L12088: Verificando pagamento...
+L12089: Verificar Pagamento
+L12096: Já Paguei (Anexar Comprovante)
+L12099: O pagamento será verificado automaticamente. Você também pode clicar no botão acima para verificar manualmente.
+L12107: Carregando dados do pagamento...
+L12121: Enviar Comprovante
+L12123: Se você já realizou o pagamento mas o sistema ainda não confirmou, anexe o comprovante abaixo para liberação imediata.
+L12132: Seu WhatsApp
+L12135: (00) 00000-0000
+L12144: Arquivo do Comprovante (Imagem ou PDF)
+L12165: Enviando...
+L12166: Confirmar e Liberar Atestado
+
+=== Ofertas após pagamento ===
+L12267: Pagamento confirmado!
+L12268: Avançando para a próxima etapa...
+L12290: Erro
+L12291: Não foi possível gerar o PIX. Tente novamente.
+L12311: Erro
+L12312: Não foi possível gerar o PIX. Tente novamente.
+L12323: Código copiado!
+L12365: Analisando seu pagamento...
+L12384: Atestado Rápido
+L12387: Você está na fila
+L12390: #
+L12393: Calculando rotas de entrega e assinaturas disponíveis...
+L12403: Alta demanda detectada
+L12406: Devido a instabilidades no sistema do SUS, o tempo de entrega pode levar até 48 horas.
+L12416: Você está na fila
+L12419: #
+L12422: Seu atestado será gerado em até 
+L12424: 48 horas
+L12425:  e enviado para o e-mail cadastrado.
+L12430: Quer receber em até 5 minutos?
+L12433: Prioridade máxima: atestado enviado em até 5 minutos.
+L12441: Gerando PIX...
+L12445: Prioridade máxima — R$ 19,90
+L12452: Continuar sem prioridade (48h)
+L12461: Você está na fila
+L12464: #
+L12469: Prioridade máxima
+L12472: Valor: 
+L12474: R$ 19,90
+L12478: Após o pagamento, seu atestado será enviado em até 5 minutos.
+L12483: QR Code PIX
+L12490: Código PIX (copia e cola)
+L12513: Já paguei
+L12518: Continuar sem prioridade (48h)
+L12532: Erro de consulta de dados
+L12535: Tivemos divergências entre os dados cadastrados
+L12536:  no 
+L12540: e os dados que você nos passou — mas podemos deixar essa passar. Se quiser que o atestado seja gerado exatamente com os dados que você nos informou, pague uma taxa de
+L12542: R$ 9,90
+L12543: .
+L12550: Atestado com seus dados
+L12553: Geramos o documento exatamente como você informou.
+L12561: Gerando PIX...
+L12562: Usar meus dados — R$ 9,90
+L12568: Continuar com dados do hospital
+L12579: Usar meus dados
+L12582: Valor: 
+L12584: R$ 9,90
+L12588: Após o pagamento, o atestado será gerado com os dados que você informou.
+L12593: QR Code PIX correção
+L12600: Código PIX (copia e cola)
+L12623: Já paguei
+L12628: Continuar com dados do hospital
+L12642: Tudo certo!
+L12645: Seu atestado com prioridade será enviado em até 5 minutos para o e-mail cadastrado.
+L12645: Correção de dados recebida. Seu atestado será gerado com os dados informados.
+L12645: Seu atestado será gerado em até 48h e enviado para o e-mail cadastrado.
+L12649: Ver meu atestado
+
+=== Tela de documento ===
+L12725: Voltar
+L12738: Atestado Disponível
+L12741: Código: 
+L12750: Informações do Paciente
+L12762: Nome Completo
+L12775: CPF
+L12787: Detalhes do Atestado
+L12799: Motivo do Afastamento
+L12814: Emissão
+L12819: -
+L12829: Duração
+L12832:  dia(s)
+L12843: CID-10
+L12860: Pague para liberar o PDF
+L12863: R$ 
+L12869: QR Code PIX
+L12873: Código PIX (copia e cola)
+L12887: Código copiado!
+L12900: Após o pagamento, seu PDF será liberado em até 5 minutos.
+L12914: PDF bloqueado
+L12917: Desbloqueie o download do seu atestado em PDF com assinatura digital válida.
+L12936: Erro
+L12937: Não foi possível gerar o PIX. Tente novamente.
+L12951: Gerando PIX...
+L12953: Liberar PDF — R$ 
+L12967: Garantia de Autenticidade
+L12970: Este atestado foi gerado com base em informações de saúde declaradas. A validade jurídica é garantida pela assinatura digital do médico emissor. Você pode validar este documento a qualquer momento no site oficial do ITI (validar.iti.gov.br).
+L12987: Atestado não encontrado
+L12990: Não conseguimos localizar o atestado solicitado.
+L12995: Consultar Atestados

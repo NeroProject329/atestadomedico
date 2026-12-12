@@ -1,0 +1,174 @@
+[
+  {
+    "original": "imgi_1_photo-1622253692010-333f2da6031d.avif",
+    "arquivo": "public/assets/hero-medico.avif",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_2_avalia.png",
+    "arquivo": "referencias/avaliacoes-original.png",
+    "uso": "Referência visual não publicada"
+  },
+  {
+    "original": "imgi_3_default.svg",
+    "arquivo": "public/assets/file-text-3.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_4_default.svg",
+    "arquivo": "public/assets/menu-4.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_5_default.svg",
+    "arquivo": "public/assets/shield-5.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_6_default.svg",
+    "arquivo": "public/assets/shield-6.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_7_default.svg",
+    "arquivo": "public/assets/file-check-7.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_8_default.svg",
+    "arquivo": "public/assets/arrow-right-8.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_9_default.svg",
+    "arquivo": "public/assets/shield-9.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_10_default.svg",
+    "arquivo": "public/assets/clipboard-list-10.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_11_default.svg",
+    "arquivo": "public/assets/stethoscope-11.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_12_default.svg",
+    "arquivo": "public/assets/download-12.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_13_default.svg",
+    "arquivo": "public/assets/clock-13.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_14_default.svg",
+    "arquivo": "public/assets/wifi-14.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_15_default.svg",
+    "arquivo": "public/assets/shield-15.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_16_default.svg",
+    "arquivo": "public/assets/dollar-sign-16.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_17_default.svg",
+    "arquivo": "public/assets/calendar-17.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_18_default.svg",
+    "arquivo": "public/assets/thumbs-up-18.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_19_default.svg",
+    "arquivo": "public/assets/chevron-left-19.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_20_default.svg",
+    "arquivo": "public/assets/chevron-right-20.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_21_default.svg",
+    "arquivo": "public/assets/star-21.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_22_default.svg",
+    "arquivo": "public/assets/chevron-down-22.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_23_default.svg",
+    "arquivo": "public/assets/facebook-23.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_24_default.svg",
+    "arquivo": "public/assets/instagram-24.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_25_default.svg",
+    "arquivo": "public/assets/twitter-25.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_26_default.svg",
+    "arquivo": "public/assets/arrow-up-26.svg",
+    "uso": "Asset local"
+  },
+  {
+    "original": "imgi_5_default.svg",
+    "arquivo": "public/assets/issue-ghost.svg",
+    "uso": "Sintoma de coronavírus",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  },
+  {
+    "original": "imgi_6_default.svg",
+    "arquivo": "public/assets/issue-zap.svg",
+    "uso": "Estresse",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  },
+  {
+    "original": "imgi_7_default.svg",
+    "arquivo": "public/assets/issue-brain.svg",
+    "uso": "Enxaqueca",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  },
+  {
+    "original": "imgi_8_default.svg",
+    "arquivo": "public/assets/issue-activity.svg",
+    "uso": "Dor nas costas; Cistite; Gastroenterite",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  },
+  {
+    "original": "imgi_9_default.svg",
+    "arquivo": "public/assets/issue-baby.svg",
+    "uso": "Cólica menstrual",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  },
+  {
+    "original": "imgi_10_default.svg",
+    "arquivo": "public/assets/issue-circle-plus.svg",
+    "uso": "Outros",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  },
+  {
+    "original": "imgi_11_default.svg",
+    "arquivo": "public/assets/issue-thermometer.svg",
+    "uso": "Resfriado / gripe",
+    "origem": "Solicitar Atestado Médico Online - Atestado Rápido.zip"
+  }
+]
