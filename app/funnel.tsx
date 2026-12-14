@@ -1,5 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import SiteHeader from './_components/SiteHeader';
+import SiteFooter from './_components/SiteFooter';
+import { ReasonPicker, SymptomDatePicker } from './_components/ClinicPickers';
 import { CopyPixLine, PixPaymentBox, PixQr, usePixPayment } from './components/PixPayment';
 
 const emptyDetails = { cpf: '', name: '', email: '', phone: '', city: '', state: '' };
@@ -74,29 +77,37 @@ function Icon({ kind = 'doc' }: { kind?: string }) {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind === 'doc' ? <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v5h4M9 12h6M9 16h6" /></> : kind === 'check' ? <path d="m5 12 4 4L19 6" /> : <><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>}</svg>;
 }
 
-function dateOffset(days: number) {
+function localToday() {
   const d = new Date();
-  d.setDate(d.getDate() - days);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const [step, setStep] = useState(startStep), [issue, setIssue] = useState(''), [diagnosis, setDiagnosis] = useState(''), [selected, setSelected] = useState<string[]>([]), [date, setDate] = useState(''), [preset, setPreset] = useState('Hoje'), [period, setPeriod] = useState(1), [options, setOptions] = useState<number[]>([]), [agree, setAgree] = useState(false), [paid, setPaid] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [otherDetails, setOtherDetails] = useState('');
   const [processing, setProcessing] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(1);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [analyzeProgress, setAnalyzeProgress] = useState(0);
   const [queueNumber, setQueueNumber] = useState(512);
   const [pdfUnlocked, setPdfUnlocked] = useState(false);
+  const today = localToday();
+  const homeTarget = useRef('');
   const mainPix = usePixPayment(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  useEffect(() => { const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); }; const desktop = window.matchMedia('(min-width: 701px)'); const onResize = () => { if (desktop.matches) setMenuOpen(false); }; window.addEventListener('keydown', close); desktop.addEventListener('change', onResize); return () => { window.removeEventListener('keydown', close); desktop.removeEventListener('change', onResize); }; }, []);
   const [details, setDetails] = useState<Details>({ ...emptyDetails });
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
   const updateDetails = (key: keyof Details, value: string) => setDetails(previous => ({ ...previous, [key]: value }));
   const total = 29 + options.reduce((sum, i) => sum + extras[i].price, 0);
-  const go = (n: number) => { setMenuOpen(false); if (n === step) return; setDirection(n > step ? 'forward' : 'backward'); setStep(n); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
+  const go = (n: number) => { if (n === step) return; setDirection(n > step ? 'forward' : 'backward'); setStep(n); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
+  useEffect(() => {
+    if (step !== 0 || !homeTarget.current) return;
+    const target = homeTarget.current;
+    homeTarget.current = '';
+    if (window.location.hash === target) {
+      document.getElementById(target.slice(1))?.scrollIntoView();
+    } else {
+      window.location.hash = target;
+    }
+  }, [step]);
   const finalizeOrder = async () => {
     if (!canNext || processing) return;
     setProcessing(true);
@@ -123,56 +134,138 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const subtitles = ['', 'Selecione o motivo principal do seu atestado.', 'Informação importante para o médico avaliador.', 'Escolha os sintomas que você está sentindo no momento.', 'Informações sobre o início dos sintomas e período desejado.', 'Essas informações serão usadas para gerar seu atestado médico.', 'Estamos quase lá! Confira os detalhes do seu atestado antes de finalizar.'];
 
   return <>
-    <header>
-      <nav className="nav">
-        <button className="brand" onClick={() => go(0)}><span className="logo"><Asset name="file-text-3" /></span> Atestado Rápido</button>
-        <div className="navlinks"><a href="/">Início</a><a href="/consultar">Consultar Validade</a><a href="/sobre">Sobre Nós</a></div>
-        <div className="navright"><a className="navplain" href="/consultar">Consultar</a><a className="primary small" href="/solicitar">Solicitar Agora</a></div>
-        <button type="button" className="mobileMenuToggle" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(v => !v)}><span className={menuOpen ? 'hamburger open' : 'hamburger'}><i /><i /><i /></span></button>
-      </nav>
-      <div id="mobile-menu" className={`mobileMenu ${menuOpen ? 'isOpen' : ''}`} inert={!menuOpen}>
-        <div className="mobileMenuInner"><a href="/">Início</a><a href="/consultar">Consultar Validade</a><a href="/sobre">Sobre Nós</a><a className="outline" href="/consultar">Consultar</a><a className="primary" href="/solicitar">Solicitar Agora</a></div>
-      </div>
-    </header>
+    <SiteHeader current={step === 0 ? '/' : '/solicitar'} onHome={step !== 0 ? href => { homeTarget.current = href.slice(1); go(0); } : undefined} />
 
-    {step === 0 ? <main className="hero">
-      <div className="heroInner">
-        <div>
-          <div className="eyebrow"><Asset name="shield-5" /> 100% Seguro e Confidencial</div>
-          <h1>Atestado Médico Online<br /><span>24/7 em 5 minutos</span></h1>
-          <p className="lead">Obtenha seu atestado médico agora por apenas <b>R$ 29</b>, simplesmente por meio de um questionário on-line em <b>5 minutos</b>.</p>
-          <div className="benefits">
-            <p><Asset name="shield-6" /><span>Simples, <b>rápido</b> e confiável</span></p>
-            <p><Asset name="file-check-7" /><span><b>100% on-line</b> sem consulta médica</span></p>
-            <p><Asset name="file-check-7" /><span><b>Atestado Médico Assinado e Carimbo por Médicos Brasileiros com CRM Ativo!</b></span></p>
+    {step === 0 ? <main id="conteudo" className="home">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="heroInner">
+          <img className="heroPhoto" src="/assets/clinica-abertura.webp" alt="" fetchPriority="high" />
+          <div className="heroCopy">
+            <form className="heroRequest" onSubmit={event => { event.preventDefault(); go(1); }}>
+              <h1 id="hero-title">Solicite seu atestado médico on-line</h1>
+              <p>Comece pelo questionário de saúde. O valor inicial da solicitação é de <strong>R$ 29</strong>.</p>
+              <ReasonPicker reasons={issues} value={issue} onChange={setIssue} />
+              <button className="primary" type="submit">Solicitar atestado <Asset name="arrow-right-8" /></button>
+            </form>
+            <a className="heroTextLink" href="#como-funciona"><Asset name="shield-5" /> Entenda como funciona a solicitação <Asset name="chevron-down-22" /></a>
           </div>
-          <div className="heroButtons"><a className="primary" href="/solicitar">Solicitar Atestado <Asset name="arrow-right-8" /></a><a className="outline" href="#como-funciona">Como funciona</a></div>
         </div>
-        <div className="heroVisual">
-          <div className="photoFrame"><img src="/assets/hero-medico.avif" alt="Médico profissional sorrindo com confiança, representando o serviço de atestado médico online do Atestado Rápido" fetchPriority="high" /></div>
-          <div className="float"><span className="floatIcon"><Asset name="shield-9" /></span><div><small>VERIFICADO</small><strong>CRM Ativo</strong></div></div>
+      </section>
+      <section className="sectionLayout welcome" aria-labelledby="welcome-title">
+        <div className="sectionHead">
+          <span className="sectionEyebrow">Atendimento on-line</span>
+          <h2 id="welcome-title">Do questionário <em>ao atestado digital</em></h2>
+          <p>Conte o que está sentindo e informe quando os sintomas começaram. Se houver indicação após a avaliação médica, você poderá acessar o atestado em formato digital.</p>
+          <a className="primary" href="/consultar">Consultar meu atestado <Asset name="arrow-right-8" /></a>
         </div>
-      </div>
-    </main> : <main className={`funnel ${step >= 8 ? 'funnelStage' : ''}`}>
-      {step <= 7 && <>
-        <div className="topline">
-          <div><button className="back" onClick={() => go(0)}>← Voltar para Início</button><h2>Solicitação Expressa</h2></div>
-          <div className="progress"><small>AMBIENTE 100% SEGURO</small><div><i style={{ width: `${Math.min(step, 6) / 6 * 100}%` }} /></div></div>
+        <div className="welcomeMedia">
+          <img src="/assets/clinica-recepcao.webp" alt="Imagem ilustrativa de uma recepção de clínica" loading="lazy" />
+          <div className="quickFacts">
+            <div><Asset name="wifi-14" /><strong>On-line</strong><small>Questionário digital</small></div>
+            <div><Asset name="calendar-17" /><strong>24 horas</strong><small>Disponibilidade da plataforma</small></div>
+            <div><Asset name="file-check-7" /><strong>Em PDF</strong><small>Documento digital</small></div>
+          </div>
         </div>
-        <ol className="steps">{steps.map((s, i) => <li key={s} aria-current={step === i + 1 ? 'step' : undefined} className={step > i + 1 ? 'done' : step === i + 1 ? 'current' : ''}><span>{step > i + 1 ? '✓' : i + 1}</span><small>{s}</small></li>)}</ol>
-      </>}
+      </section>
+      <section className="processBand" id="como-funciona" aria-labelledby="process-title">
+        <div className="sectionLayout how">
+          <div className="sectionHead">
+            <div><span className="sectionEyebrow">Da solicitação ao documento</span><h2 id="process-title">Como <em>funciona</em></h2></div>
+            <a className="roundLink" href="/solicitar" aria-label="Iniciar solicitação"><Asset name="arrow-right-8" /></a>
+          </div>
+          <div className="howGrid">
+            {[
+              ['clipboard-list-10', 'Preencha o questionário', 'Informe o motivo da solicitação e descreva os sintomas.'],
+              ['stethoscope-11', 'Avaliação médica', 'As informações serão analisadas para avaliar a indicação de um atestado.'],
+              ['download-12', 'Acesse o documento', 'Se emitido, o atestado poderá ser consultado em formato digital.']
+            ].map(([icon, title, body]) => <article key={icon}><span className="howIcon"><Asset name={icon} /></span><h3>{title}</h3><p>{body}</p></article>)}
+          </div>
+        </div>
+      </section>
+      <section className="sectionLayout features" id="servicos" aria-labelledby="services-title">
+        <aside className="servicesAside">
+          <img src="/assets/clinica-estetoscopio.webp" alt="" loading="lazy" />
+          <div><h3>Já fez sua solicitação?</h3><a href="/consultar">Localizar um atestado <Asset name="arrow-right-8" /></a></div>
+        </aside>
+        <div>
+          <div className="sectionHead">
+            <span className="sectionEyebrow">Serviços</span>
+            <h2 id="services-title">Acesso ao seu <em>atestado digital</em></h2>
+          </div>
+          <div className="featureGrid">
+            {[
+              ['clipboard-list-10', 'Solicitação on-line', '/solicitar'],
+              ['shield-15', 'Consultar validade', '/consultar'],
+              ['file-text-3', 'Segunda via', '/consultar'],
+              ['stethoscope-11', 'Como funciona', '#como-funciona'],
+              ['calendar-17', 'Perguntas frequentes', '#faq'],
+              ['wifi-14', 'Central de ajuda', '/ajuda']
+            ].map(([icon, title, href]) => <a key={title} href={href}><span className="featureIcon"><Asset name={icon} /></span><strong>{title}</strong></a>)}
+          </div>
+        </div>
+      </section>
+      <section className="reviews" aria-labelledby="reviews-title">
+        <div className="sectionLayout reviewLayout">
+          <div className="sectionHead">
+            <img className="googleBadge" src="/assets/avalia.png" alt="Google, avaliação de cinco estrelas" />
+            <h2 id="reviews-title">Avaliações dos nossos clientes</h2>
+            <div className="reviewControls">
+              <button className="reviewArrow" aria-label="Avaliação anterior" onClick={() => setReviewIndex(v => (v + reviews.length - 1) % reviews.length)}><Asset name="chevron-left-19" /></button>
+              <span aria-hidden="true">{reviewIndex + 1} / {reviews.length}</span>
+              <button className="reviewArrow" aria-label="Próxima avaliação" onClick={() => setReviewIndex(v => (v + 1) % reviews.length)}><Asset name="chevron-right-20" /></button>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <article className="reviewCard" key={reviewIndex}>
+              <div className="reviewStars" aria-label="5 estrelas">★★★★★</div>
+              <blockquote>{reviews[reviewIndex].text}</blockquote>
+              <strong>{reviews[reviewIndex].name}</strong>
+              <small>{reviews[reviewIndex].when}</small>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section className="sectionLayout faq" id="faq">
+        <div className="sectionHead">
+          <span className="sectionEyebrow">Dúvidas?</span>
+          <h2>Perguntas Frequentes</h2>
+          <p>Tire suas dúvidas sobre o serviço de atestado médico online</p>
+        </div>
+        <div className="faqList">
+          {faqs.map(([q, a]) => <details key={q}>
+            <summary>{q}<Asset name="chevron-down-22" /></summary>
+            <p>{a}</p>
+          </details>)}
+        </div>
+      </section>
+    </main> : <main className={`funnel ${step >= 8 ? 'funnelStage' : ''}`} id="conteudo">
+      {step <= 7 && <aside className="funnelRail" aria-label="Progresso da solicitação">
+        <div className="funnelHeading">
+          <div><button className="back" onClick={() => go(0)}>← Voltar ao início</button><h1>Solicitação de atestado</h1></div>
+          <p className="stepCount">{step < 7 ? `Etapa ${step} de ${steps.length}` : 'Pagamento'}</p>
+        </div>
+        <div className="progress" aria-hidden="true"><i style={{ width: `${Math.min(step, 6) / 6 * 100}%` }} /></div>
+        <ol className="steps">{steps.map((label, index) => (
+          <li key={label} aria-current={step === index + 1 ? 'step' : undefined} className={step > index + 1 ? 'done' : step === index + 1 ? 'current' : ''}>
+            <span>{step > index + 1 ? '✓' : index + 1}</span><small>{label}</small>
+          </li>
+        ))}</ol>
+      </aside>}
+      <div className="funnelContent">
       <section className={`panel motion-${direction} panel-step-${step}`} key={step}>
         {step <= 6 ? <>
-          {step !== 6 && <div className="panelheading"><h3>{headings[step]}</h3><p>{subtitles[step]}</p></div>}
+          {step !== 6 && <div className="panelheading"><h2>{headings[step]}</h2><p>{subtitles[step]}</p></div>}
           {step === 1 && <div className="issueGrid">{issues.map(s => <button key={s} className={`choice ${issue === s ? 'active' : ''}`} aria-pressed={issue === s} onClick={() => setIssue(s)}><span className="issueIcon"><Asset name={issueIcons[s]} /></span><span>{s}</span><span className="selectCircle">{issue === s ? '✓' : ''}</span></button>)}</div>}
           {step === 2 && <><p className="center question">Um médico já te diagnosticou esta doença pessoalmente?*</p><div className="chips">{['Sim', 'Não', 'Talvez'].map(s => <button key={s} aria-pressed={diagnosis === s} className={diagnosis === s ? 'active' : ''} onClick={() => setDiagnosis(s)}>{s}</button>)}</div></>}
           {step === 3 && <div className="chips">{symptoms.map(s => <button key={s} aria-pressed={selected.includes(s)} className={selected.includes(s) ? 'active' : ''} onClick={() => toggle(s)}>{s}</button>)}</div>}
           {step === 4 && <div className="fields">
             <label>Outros sintomas ou detalhes que gostaria de mencionar?<textarea placeholder="Descreva aqui outros sintomas ou detalhes importantes..." value={otherDetails} onChange={e => setOtherDetails(e.target.value)} /></label>
-            <label>Quando começaram os sintomas?<input type="date" value={date || dateOffset(0)} onChange={e => { setDate(e.target.value); setPreset('Personalizado'); }} /></label>
-            <div className="chips left">{['Hoje', 'Ontem', 'Anteontem', 'Há 7 dias', 'Personalizado'].map((s, i) => <button key={s} className={preset === s ? 'active' : ''} onClick={() => { setPreset(s); if (i < 4) setDate(dateOffset([0, 1, 2, 7][i])); }}>{s}</button>)}</div>
-            <label>Por quantos dias você precisa do atestado?</label>
-            <div className="numbers">{[1, 2, 3, 4, 5, 6, 7].map(n => <button key={n} aria-pressed={period === n} className={period === n ? 'active' : ''} onClick={() => setPeriod(n)}>{n}</button>)}</div>
+            <SymptomDatePicker value={date || today} preset={preset} today={today} onChange={(nextDate, nextPreset) => {
+              setDate(nextDate);
+              setPreset(nextPreset);
+            }} />
+            <p className="fieldLabel" id="period-label">Por quantos dias você precisa do atestado?</p>
+            <div className="numbers" role="group" aria-labelledby="period-label">{[1, 2, 3, 4, 5, 6, 7].map(n => <button key={n} aria-pressed={period === n} className={period === n ? 'active' : ''} onClick={() => setPeriod(n)}>{n}</button>)}</div>
             <div className="notice">ⓘ O período final de afastamento será definido pelo médico após a avaliação do seu caso clínico.</div>
           </div>}
           {step === 5 && <form id="details-form" className="fields personalFields" autoComplete="off" onSubmit={e => { e.preventDefault(); if (canNext) go(6); }}>
@@ -184,6 +277,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
           </form>}
 
           {step === 6 && <div className="checkout">
+            <div className="panelheading"><h2>{headings[step]}</h2></div>
             <div className="summary"><strong>Olá, {details.name.trim().split(/\s+/)[0] || 'Pessoa Exemplo'}!</strong><p>Estamos quase lá! Confira os detalhes do seu atestado antes de finalizar.</p></div>
             <div className="upsells"><strong>⚡ Adicione ao seu pedido</strong>{extras.map((x, i) => <label className={`extra ${options.includes(i) ? 'active' : ''}`} key={x.name}><input type="checkbox" checked={options.includes(i)} onChange={() => setOptions(v => v.includes(i) ? v.filter(n => n !== i) : [...v, i])} /><span><b>{x.icon} {x.name}{x.badge && <em className="extraBadge">{x.badge}</em>}</b><small>{x.desc}</small></span><strong>+{currency(x.price)}</strong></label>)}</div>
             <div className="summary">
@@ -197,9 +291,9 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="notice green locationNote"><strong>📍 Emissão Local (Hospitais de {details.city || 'sua região'})</strong><p>Seu atestado é emitido e assinado digitalmente em minutos por unidades de saúde parceiras próximas a você.</p></div>
             <h4>Forma de Pagamento</h4>
             <div className="choice active payChoice"><span className="radioDot" /> Pix <small>LIBERAÇÃO IMEDIATA</small></div>
-            <label className="consent"><input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} /> <span>Concordo com os <a href="#" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>Termos de Uso</a> e <a href="#" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>Política de Privacidade</a></span></label>
+            <label className="consent"><input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} /> <span>Concordo com os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a> e <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a></span></label>
             <div className="notice checkoutStatement"><span className="statementCheck" aria-hidden="true">✓</span><span>Estou ciente de que o atendimento é realizado por Médicos brasileiros com CRM ativo e que, caso o atestado não seja aceito, terei direito ao reembolso integral do valor pago.</span></div>
-            {mainPix.error && <p className="pixError">{mainPix.error}</p>}
+            {mainPix.error && <p className="pixError" role="alert">{mainPix.error}</p>}
             <button className="primary full finalizeButton" disabled={!canNext || processing} onClick={finalizeOrder}>{processing ? 'Gerando seu Pix...' : <>Finalizar Pedido <Icon kind="check" /></>}</button>
             <p className="checkoutFinePrint">Ao clicar em "Finalizar Pedido", você concorda em pagar o valor de {currency(total)} pelo atestado médico online via Pix. O atestado estará disponível no sistema do site em até 5 minutos após a confirmação do pagamento, avaliado por Médicos brasileiros com CRM ativo de plantão. Você poderá baixar o PDF do atestado diretamente do site assim que o pagamento for confirmado.</p>
           </div>}
@@ -214,8 +308,8 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
               <PixQr value={mainPix.payment.pixCode} />
               <label className="fields">Código PIX (Copia e Cola)<CopyPixLine code={mainPix.payment.pixCode} /></label>
             </>}
-            {mainPix.error && <p className="pixError">{mainPix.error}</p>}
-            {mainPix.notice && <p className="pixStatus">{mainPix.notice}</p>}
+            {mainPix.error && <p className="pixError" role="alert">{mainPix.error}</p>}
+            {mainPix.notice && <p className="pixStatus" role="status">{mainPix.notice}</p>}
             <div className="notice payAviso"><span className="pinBadge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d9505f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg></span>Seu atestado é emitido por hospitais parceiros em sua região. A assinatura digital tem validade jurídica.</div>
             <div className="notice payInstructions"><strong><Asset name="clock-13" /> Como pagar:</strong><ol><li>Abra o app do seu banco</li><li>Escaneie o QR Code ou cole o código PIX</li><li>Confirme o pagamento</li><li>Aguarde a confirmação automática</li></ol></div>
             <button className="primary full" disabled={mainPix.checking || !mainPix.payment} onClick={() => mainPix.verify(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); })}>{mainPix.checking ? 'Verificando pagamento...' : 'Verificar Pagamento'}</button>
@@ -278,89 +372,8 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
         </>}
       </section>
       {step <= 7 && <div className="trust"><span>♙ DADOS CRIPTOGRAFADOS</span><span>✓ VALIDADE EM TODO BRASIL</span><span>◷ EMISSÃO EM MINUTOS</span></div>}
-    </main>}
-
-    {step === 0 && <>
-      <section className="how" id="como-funciona">
-        <div className="sectionHead">
-          <span className="sectionEyebrow">Processo Simplificado</span>
-          <h2>Como Funciona o Atestado Médico Online</h2>
-          <p>Obtenha seu atestado médico em apenas <b>3 passos simples</b>, de forma <b>rápida e segura</b>.</p>
-        </div>
-        <div className="howGrid">
-          {[
-            ['clipboard-list-10', 'Preencha o Questionário', 'Responda a um breve questionário sobre seus sintomas e condição de saúde. O processo é rápido e intuitivo.'],
-            ['stethoscope-11', 'Avaliação Médica', 'Nossa equipe médica qualificada avaliará suas informações e, se apropriado, emitirá seu atestado médico digital.'],
-            ['download-12', 'Baixe seu Atestado', 'Seu atestado médico digital estará disponível para download em até 5 minutos, em formato PDF, devidamente Atestado Médico Assinado e Carimbo por Médicos Brasileiros com CRM Ativo!']
-          ].map(([icon, title, body]) => <article key={icon}><span className="howIcon"><Asset name={icon} /></span><span className="stepNumber" aria-hidden="true" /><h3>{title}</h3><p>{body}</p></article>)}
-        </div>
-      </section>
-      <section className="how">
-        <div className="sectionHead">
-          <span className="sectionEyebrow">Nossos Diferenciais</span>
-          <h2>Por que escolher nosso serviço de atestado médico online?</h2>
-          <p>Oferecemos uma solução prática, segura e econômica para obter seu atestado médico sem complicações.</p>
-        </div>
-        <div className="featureGrid">
-          {[
-            ['clock-13', 'Rápido e Conveniente', 'Obtenha seu atestado médico em apenas 5 minutos, sem sair de casa ou enfrentar filas.'],
-            ['wifi-14', '100% Online', 'Todo o processo é realizado digitalmente, sem necessidade de consulta presencial ou deslocamento.'],
-            ['shield-15', 'Seguro e Legal', 'Atestados emitidos por médicos licenciados, devidamente assinados e carimbados, com validade legal.'],
-            ['dollar-sign-16', 'Preço Acessível', 'Valor fixo de R$ 29,00, sem taxas adicionais ou surpresas, muito mais econômico que uma consulta tradicional.'],
-            ['calendar-17', 'Atendimento 24/7', 'Disponível todos os dias da semana, 24 horas por dia, incluindo finais de semana e feriados.'],
-            ['thumbs-up-18', 'Garantia de Aceitação', 'Se o seu atestado não for aceito pelo empregador, devolvemos seu dinheiro ou oferecemos um novo atestado gratuitamente.']
-          ].map(([icon, title, body]) => <div key={icon}><span className="featureIcon"><Asset name={icon} /></span><span><b>{title}</b><small>{body}</small></span></div>)}
-        </div>
-      </section>
-      <section className="reviews">
-        <img className="googleBadge" src="/assets/avalia.png" alt="Badge do Google com avaliações 5 estrelas do Atestado Rápido" />
-        <h2>Avaliações dos nossos clientes</h2>
-        <div className="reviewDots" aria-hidden="true">{reviews.map((_, i) => <i key={i} className={i === reviewIndex ? 'active' : ''} />)}</div>
-        <div className="reviewStage">
-          <button className="reviewArrow" aria-label="Anterior" onClick={() => setReviewIndex(v => (v + reviews.length - 1) % reviews.length)}><Asset name="chevron-left-19" /></button>
-          <article className="reviewCard" key={reviewIndex}>
-            <div className="reviewStars" aria-label="5 estrelas">★★★★★</div>
-            <blockquote>{reviews[reviewIndex].text}</blockquote>
-            <strong>{reviews[reviewIndex].name}</strong>
-            <small>{reviews[reviewIndex].when} <span /></small>
-          </article>
-          <button className="reviewArrow" aria-label="Próximo" onClick={() => setReviewIndex(v => (v + 1) % reviews.length)}><Asset name="chevron-right-20" /></button>
-        </div>
-      </section>
-      <section className="faq" id="faq">
-        <div className="sectionHead">
-          <span className="sectionEyebrow">Dúvidas?</span>
-          <h2>Perguntas Frequentes</h2>
-          <p>Tire suas dúvidas sobre o serviço de atestado médico online</p>
-        </div>
-        <div className="faqList">
-          {faqs.map(([q, a], i) => <details key={q} className={openFaq === i ? 'open' : ''} onToggle={e => setOpenFaq(e.currentTarget.open ? i : null)}>
-            <summary>{q}<Asset name="chevron-down-22" /></summary>
-            <p>{a}</p>
-          </details>)}
-        </div>
-      </section>
-    </>}
-
-    <footer id="sobre">
-      <div className="footerInner">
-        <div>
-          <a className="brand" href="/"><span className="logo"><Asset name="file-text-3" /></span> Atestado Rápido</a>
-          <p>A maior e mais segura plataforma de emissão de atestados médicos online do Brasil. Garantia de autenticidade e validade jurídica para sua tranquilidade.</p>
-          <div className="footerSocial">
-            <a href="https://www.facebook.com/atestadorapido" target="_blank" rel="noreferrer" aria-label="Facebook"><Asset name="facebook-23" /></a>
-            <a href="https://www.instagram.com/atestadorapido" target="_blank" rel="noreferrer" aria-label="Instagram"><Asset name="instagram-24" /></a>
-            <a href="https://twitter.com/atestadorapido" target="_blank" rel="noreferrer" aria-label="Twitter"><Asset name="twitter-25" /></a>
-          </div>
-        </div>
-        <div><h4>SERVIÇOS</h4><nav><a className="footerReference" href="/solicitar">Solicitar Atestado</a><a className="footerReference" href="/consultar">Consultar Validade</a><a className="footerReference" href="/consultar">Segunda Via</a><a className="footerReference" href="/sobre">Telemedicina (Breve)</a></nav></div>
-        <div><h4>EMPRESA</h4><nav><a className="footerReference" href="/sobre">Sobre Nós</a><a className="footerReference" href="/termos">Termos de Uso</a><a className="footerReference" href="/privacidade">Privacidade</a><a className="footerReference" href="/trabalhe-conosco">Trabalhe Conosco</a></nav></div>
-        <div><h4>SUPORTE</h4><nav><a className="footerReference" href="/ajuda">Central de Ajuda</a><a className="footerReference" href="/ajuda#faq">FAQ</a><a className="footerReference" href="/contato">Contato</a><a className="footerReference" href="mailto:contato@atestadorapido.com.br">contato@atestadorapido.com.br</a></nav></div>
-        <div><h4>Legal</h4><a className="footerReference" href="/termos">Termos de Uso</a><a className="footerReference" href="/privacidade">Política de Privacidade</a></div>
       </div>
-      <div className="footerEnd">© 2026 Atestado Rápido. Todos os direitos reservados. CNPJ: 00.000.000/0000-00 <span className="footerSecure">100% SEGURO</span></div>
-    </footer>
-    <button className="toTop" aria-label="Voltar ao topo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><Asset name="arrow-up-26" /></button>
+    </main>}
+    <SiteFooter showSocials />
   </>;
 }
-
