@@ -368,3 +368,15 @@
 @media(max-width:700px){
   .pixStatus,.pixError{font-size:14px}
 }
+
+/* V15 - confirmacao automatica via webhook: cartao de obrigado */
+.thanksBox{display:flex;align-items:center;gap:14px;margin:16px 0 24px;padding:16px 18px;border:1px solid #bfe7d1;border-radius:16px;background:#f1fbf5}
+.thanksCheck{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#1c9b63;color:#fff}
+.thanksCheck svg{width:20px;height:20px}
+.thanksBox strong{display:block;font-size:15px;color:#167a4c;margin-bottom:4px}
+.thanksBox small{display:block;font-size:13px;line-height:1.5;color:#3f6e57}
+@media(max-width:700px){
+  .thanksBox{gap:12px;padding:14px}
+  .thanksBox strong{font-size:15px}
+  .thanksBox small{font-size:14px}
+}

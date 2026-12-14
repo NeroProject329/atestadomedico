@@ -62,4 +62,14 @@ Estilos mobile ajustados aos valores medidos em `atestadomedico.org` em viewport
 - **Sem chave configurada:** a API responde 503 com mensagem explicativa e o checkout exibe o erro — nenhum código PIX inventado é mostrado.
 - **Novo arquivo CSS:** bloco `/* V14 */` ao final de `app/globals.css` para mensagens de status/erro do Pix; o `fill` fixo do `.qrBox svg` foi removido para não pintar o QR real.
 
+## V15 — webhook de pagamento e página de obrigado
+
+- **Destino:** `POST /api/webhooks/aven` recebe as notificações da Aven. O corpo de criação agora envia `notificationUrl` apontando para `https://atestadomedicohoje.vercel.app/api/webhooks/aven` (configurável por `AVEN_NOTIFICATION_URL`). A doc da Aven define `X-Webhook-Event` com `payment.paid` para pagamento liquidado; o payload é o próprio objeto do pagamento, com `status`, `paidAt`, `externalRef` e `data.e2e`.
+- **Assinatura:** a Aven envia `X-Signature` (HMAC-SHA256 em Base64 do corpo, com `WEBHOOK_SECRET`) **apenas** para webhooks cadastrados no painel. Notificações enviadas ao `notificationUrl` **não assinam** — por isso `AVEN_WEBHOOK_SECRET` é opcional e a validação só ocorre quando o segredo e o header estão presentes. Nunca coloque essa chave no navegador.
+- **Resposta e repetição:** a rota responde 2xx em poucos milissegundos, nunca 404/405/410 (isso cancelaria as reentregas), e é idempotente: um `payment.created` que chegue depois de um `payment.paid` não rebaixa o status.
+- **Estado compartilhado:** `app/lib/payment-store.ts` guarda o status por `id`. Sem configuração usa um `Map` em memória (dev/instância única). Em Vercel com múltiplas instâncias, configure `KV_REST_API_URL` e `KV_REST_API_TOKEN` (Upstash Redis) — sem isso o webhook e o navegador podem cair em instâncias diferentes.
+- **Atualização do navegador:** `GET /api/payment/status/[id]` lê apenas esse store. O hook `usePixPayment` consulta essa rota a cada 4 s enquanto o Pix está pendente e, ao receber `PAID`, avança automaticamente para a tela "Obrigado! Pagamento Confirmado". O botão "Verificar Pagamento" continua como fallback manual e consulta a Aven só por clique — não há polling automático em `GET /v1/payment/:id`, o que a doc proíbe.
+- **Cobertura:** o pagamento principal e as três cobranças adicionais (R$ 19,90, R$ 9,90 e R$ 14,90) usam o mesmo mecanismo. Os botões manuais "Já paguei"/"Liberar PDF" seguem como fallback de demonstração.
+- **CSS:** bloco `/* V15 */` ao final de `app/globals.css` para o cartão de agradecimento. `tsc` e `build` continuam passando.
+
 

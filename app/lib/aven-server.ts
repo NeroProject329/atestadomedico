@@ -9,6 +9,16 @@ export const AVEN_API_KEY = (process.env.AVEN_API_KEY || MANUAL_KEY).trim();
 export const MISSING_KEY_MESSAGE =
   'Chave da API Aven não configurada. Preencha AVEN_API_KEY no arquivo .env.local e reinicie o servidor.';
 
+// Segredo opcional: usado apenas se o webhook for cadastrado no painel da Aven
+// com assinatura X-Signature. Webhooks enviados ao notificationUrl NÃO assinam.
+const MANUAL_WEBHOOK_SECRET = '';
+export const AVEN_WEBHOOK_SECRET = (process.env.AVEN_WEBHOOK_SECRET || MANUAL_WEBHOOK_SECRET).trim();
+
+// URL que a Aven chama quando o status muda. Ajustável por env para outro domínio.
+export const AVEN_NOTIFICATION_URL = (
+  process.env.AVEN_NOTIFICATION_URL || 'https://atestadomedicohoje.vercel.app/api/webhooks/aven'
+).trim();
+
 export function avenHeaders() {
   return {
     'Content-Type': 'application/json',

@@ -90,7 +90,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const [analyzeProgress, setAnalyzeProgress] = useState(0);
   const [queueNumber, setQueueNumber] = useState(512);
   const [pdfUnlocked, setPdfUnlocked] = useState(false);
-  const mainPix = usePixPayment();
+  const mainPix = usePixPayment(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   useEffect(() => { const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); }; const desktop = window.matchMedia('(min-width: 701px)'); const onResize = () => { if (desktop.matches) setMenuOpen(false); }; window.addEventListener('keydown', close); desktop.addEventListener('change', onResize); return () => { window.removeEventListener('keydown', close); desktop.removeEventListener('change', onResize); }; }, []);
   const [details, setDetails] = useState<Details>({ ...emptyDetails });
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
@@ -206,7 +206,8 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
 
           <div className="actions"><button className="back" onClick={() => go(step - 1)}>← Etapa Anterior</button>{step !== 6 && <button className="primary" disabled={!canNext} type={step === 5 ? 'submit' : 'button'} form={step === 5 ? 'details-form' : undefined} onClick={() => { if (step !== 5) go(step + 1); }}>Próxima Etapa →</button>}</div>
         </> : step === 7 ? <>
-          <div className="panelheading"><h3>{paid ? 'Pagamento Confirmado!' : 'Finalize seu Pagamento'}</h3><p>{paid ? 'Seu pagamento foi processado. Clique para ver a oferta de prioridade e acessar seu atestado.' : 'Escaneie o QR Code ou copie o código PIX para pagar'}</p></div>
+          <div className="panelheading"><h3>{paid ? 'Obrigado! Pagamento Confirmado' : 'Finalize seu Pagamento'}</h3><p>{paid ? 'Obrigado! Confirmamos a liquidação do seu pagamento. Clique para continuar e acessar seu atestado.' : 'Escaneie o QR Code ou copie o código PIX para pagar'}</p></div>
+          {paid && <div className="thanksBox"><span className="thanksCheck"><Icon kind="check" /></span><span><strong>Obrigado pela sua confiança!</strong><small>Recebemos a confirmação do pagamento. Seu atestado está sendo preparado.</small></span></div>}
           {!paid && <>
             <div className="checkoutMeta"><span>Valor Total: <b>{currency(total)}</b></span><span>Pedido: {mainPix.payment?.externalRef ?? orderId}</span></div>
             {mainPix.payment && <>

@@ -13,13 +13,17 @@ export function PixQr({ value }: { value: string }) {
   );
 }
 
-export function usePixPayment() {
+export function usePixPayment(onPaid?: () => void) {
   const [payment, setPayment] = useState<PixPaymentData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [checking, setChecking] = useState(false);
   const inFlight = useRef<Promise<PixPaymentData | null> | null>(null);
+  const onPaidRef = useRef(onPaid);
+  const confirmedRef = useRef(false);
+
+  useEffect(() => { onPaidRef.current = onPaid; }, [onPaid]);
 
   const create = useCallback((amount: number, description: string, payer: AvenPayer) => {
     if (inFlight.current) return inFlight.current;
@@ -27,6 +31,7 @@ export function usePixPayment() {
     setError('');
     setNotice('');
     setPayment(null);
+    confirmedRef.current = false;
 
     const task = (async () => {
       try {
@@ -54,7 +59,31 @@ export function usePixPayment() {
     return task;
   }, []);
 
-  const verify = useCallback(async (onPaid: () => void) => {
+  // Confirmação automática vinda do webhook: lê só o nosso store, nunca a Aven.
+  useEffect(() => {
+    const id = payment?.id;
+    if (!id || payment?.status === 'PAID') return;
+    let active = true;
+    const check = async () => {
+      try {
+        const response = await fetch(`/api/payment/status/${encodeURIComponent(id)}`, { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json().catch(() => ({}));
+        if (data?.status !== 'PAID' || !active || confirmedRef.current) return;
+        confirmedRef.current = true;
+        setNotice('');
+        setPayment(previous => (previous ? { ...previous, status: 'PAID' } : previous));
+        onPaidRef.current?.();
+      } catch {
+        // falha de rede não é confirmação; o intervalo tenta de novo.
+      }
+    };
+    void check();
+    const interval = window.setInterval(check, 4000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, [payment?.id, payment?.status]);
+
+  const verify = useCallback(async (onPaidNow: () => void) => {
     if (!payment) return;
     setChecking(true);
     setNotice('');
@@ -66,8 +95,11 @@ export function usePixPayment() {
         throw new Error(data?.error || 'Não foi possível verificar o pagamento.');
       }
       if (data.status === 'PAID') {
-        setPayment(previous => (previous ? { ...previous, status: 'PAID' } : previous));
-        onPaid();
+        if (!confirmedRef.current) {
+          confirmedRef.current = true;
+          setPayment(previous => (previous ? { ...previous, status: 'PAID' } : previous));
+          onPaidNow();
+        }
       } else if (data.status === 'REFUSED') {
         setError('Pagamento recusado. Gere um novo Pix e tente novamente.');
       } else {
@@ -118,7 +150,7 @@ export function PixPaymentBox({
   payer: AvenPayer;
   onPaid: () => void;
 }) {
-  const pix = usePixPayment();
+  const pix = usePixPayment(onPaid);
   const started = useRef(false);
   const { name, taxId, email, phone } = payer;
 

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { AVEN_BASE_URL, avenPhone, makeExternalRef, onlyDigits, type CreatePixInput, type PixPaymentData } from '../../lib/aven';
-import { AVEN_API_KEY, MISSING_KEY_MESSAGE, avenHeaders } from '../../lib/aven-server';
+import { AVEN_API_KEY, AVEN_NOTIFICATION_URL, MISSING_KEY_MESSAGE, avenHeaders } from '../../lib/aven-server';
 
 // Cria uma cobrança PIX na Aven. A chave de API é lida apenas no servidor.
 export async function POST(request: Request) {
@@ -55,6 +55,7 @@ export async function POST(request: Request) {
         method: 'PIX',
         description,
         externalRef,
+        notificationUrl: AVEN_NOTIFICATION_URL,
         payer: { name: payer.name.trim(), taxId, email: payer.email.trim(), phone },
         items: [{ quantity: 1, name: itemName, price: amountCents, type: 'DIGITAL' }],
       }),
