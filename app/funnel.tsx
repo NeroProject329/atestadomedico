@@ -4,6 +4,7 @@ import SiteHeader from './_components/SiteHeader';
 import SiteFooter from './_components/SiteFooter';
 import { ReasonPicker, SymptomDatePicker } from './_components/ClinicPickers';
 import { CopyPixLine, PixPaymentBox, PixQr, usePixPayment } from './components/PixPayment';
+import { BASE_ATTESTADO_PRICE, formatCurrency as currency } from './lib/pricing';
 
 const emptyDetails = { cpf: '', name: '', email: '', phone: '', city: '', state: '' };
 type Details = typeof emptyDetails;
@@ -66,7 +67,6 @@ const extras: Extra[] = [
   { icon: '📋', name: 'Pacote 3 Atestados', short: 'Pacote +2 Créditos Extras', desc: 'Compre 3 atestados pelo preço de 2. Os créditos ficam salvos na sua conta para usar quando precisar.', price: 39, badge: 'ECONOMIZE R$ 19!' }
 ];
 
-const currency = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const orderId = 'AT-0001';
 
 function Asset({ name, className = '' }: { name: string; className?: string }) {
@@ -104,7 +104,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const [details, setDetails] = useState<Details>({ ...emptyDetails });
   const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
   const updateDetails = (key: keyof Details, value: string) => setDetails(previous => ({ ...previous, [key]: value }));
-  const total = 29 + options.reduce((sum, i) => sum + extras[i].price, 0);
+  const total = BASE_ATTESTADO_PRICE + options.reduce((sum, i) => sum + extras[i].price, 0);
   const go = (n: number) => { if (n === step) return; setDirection(n > step ? 'forward' : 'backward'); setStep(n); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
   useEffect(() => {
     if (step !== 0 || !homeTarget.current) return;
@@ -221,7 +221,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
           <div className="heroCopy">
             <form className="heroRequest" onSubmit={event => { event.preventDefault(); go(1); }}>
               <h1 id="hero-title">Solicite seu atestado médico on-line</h1>
-              <p>Comece pelo questionário de saúde. O valor inicial da solicitação é de <strong>R$ 29</strong>.</p>
+              <p>Comece pelo questionário de saúde. O valor inicial da solicitação é de <strong>{currency(BASE_ATTESTADO_PRICE)}</strong>.</p>
               <ReasonPicker reasons={issues} value={issue} onChange={setIssue} />
               <button className="primary" type="submit">Solicitar atestado <Asset name="arrow-right-8" /></button>
             </form>
@@ -360,7 +360,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="upsells"><strong>⚡ Adicione ao seu pedido</strong>{extras.map((x, i) => <label className={`extra ${options.includes(i) ? 'active' : ''}`} key={x.name}><input type="checkbox" checked={options.includes(i)} onChange={() => setOptions(v => v.includes(i) ? v.filter(n => n !== i) : [...v, i])} /><span><b>{x.icon} {x.name}{x.badge && <em className="extraBadge">{x.badge}</em>}</b><small>{x.desc}</small></span><strong>+{currency(x.price)}</strong></label>)}</div>
             <div className="summary">
               <strong>Resumo do Pedido</strong>
-              <div className="line summaryItem"><span>Atestado Médico - {period} {period === 1 ? 'Dia' : 'Dias'}<small>{issue}{options.includes(0) ? ' • Inclui CID' : ''}{options.includes(1) ? ' • Inclui QR Code' : ''}</small></span><b>{currency(29)}</b></div>
+              <div className="line summaryItem"><span>Atestado Médico - {period} {period === 1 ? 'Dia' : 'Dias'}<small>{issue}{options.includes(0) ? ' • Inclui CID' : ''}{options.includes(1) ? ' • Inclui QR Code' : ''}</small></span><b>{currency(BASE_ATTESTADO_PRICE)}</b></div>
               {options.includes(0) && <div className="line"><span>{extras[0].short}</span><b>{currency(extras[0].price)}</b></div>}
               {options.includes(1) && <div className="line"><span>{extras[1].short}</span><b>{currency(extras[1].price)}</b></div>}
               {options.includes(2) && <div className="line"><span>{extras[2].short}</span><b>{currency(extras[2].price)}</b></div>}
