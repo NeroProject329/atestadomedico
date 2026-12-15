@@ -397,6 +397,20 @@ input[type="checkbox"] { accent-color: var(--blue); width: 1.05rem; height: 1.05
 .footerSocial a:hover { background: white; }
 .footerSocial img { width: 1rem; }
 
+@media (min-width: 64rem) {
+  :root {
+    --gutter: clamp(1.75rem, 3.9vw, 4.25rem);
+    --wrap: 106rem;
+  }
+
+  .heroInner { min-height: clamp(29rem, 40vw, 42rem); }
+  .heroCopy { width: min(42%, 28.5rem); }
+  .heroRequest h1 { font-size: clamp(1.8rem, 2.5vw, 2.45rem); }
+  .heroRequest p { font-size: 1.025rem; }
+  .funnel { width: min(calc(100% - 2 * var(--gutter)), 64rem); }
+  .funnelStage { max-width: 46rem; }
+}
+
 @media (max-width: 62rem) {
   .nav { gap: .9rem; }
   .navlinks { gap: 1rem; }
