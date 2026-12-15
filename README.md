@@ -105,6 +105,26 @@ Estilos mobile ajustados aos valores medidos em `atestadomedico.org` em viewport
 - **Upload pré-assinado:** `POST /api/comprovante/upload-url` valida CPF, tipo (JPEG/PNG/WebP/PDF) e tamanho (≤10 MB) e devolve um PUT assinado de 10 min para `comprovantes/{externalRef}/{uuid}.ext` — a imagem vai do navegador direto ao R2. `POST /api/comprovante/confirm` confere o objeto (HEAD), calcula o SHA-256, grava a linha `PENDING` e apaga objeto inválido.
 - **Funil:** o bloco "Já paguei — anexar comprovante" na tela do Pix pede a URL, envia o arquivo e confirma; enviar o comprovante **não** aprova o pagamento sozinho (fica `PENDING` para revisão; a geração do PDF segue exigindo Pix `PAID`).
 
+## V22 - aviso de liberação na tela de análise e no anexo
+
+- **Texto ao usuário:** a tela "Analisando seu pagamento..." (a que aguarda o webhook de pago da Aven) e o bloco "Já paguei — anexar comprovante" na tela do Pix passam a dizer que o atestado só é disponibilizado após o envio do comprovante e a confirmação do pagamento. A mensagem de sucesso do envio foi alinhada ao mesmo texto.
+
+## V23 - modal do atestado ao confirmar pagamento e comprovante
+
+- **Gatilho duplo:** com o Pix `PAID` **e** o comprovante enviado (`receiptDone`), o funil dispara a geração uma única vez (mesmo POST do desbloqueio, com a mesma trava de servidor) e abre um modal com o resumo do atestado e botão de download do PDF salvo.
+- **Upload sempre visível:** o bloco de anexo saiu de dentro do estado não pago — continua acessível depois que o pagamento confirma, até o envio.
+- **Download seguro:** o botão só libera quando o POST de geração responde OK ("Preparando seu PDF..." enquanto isso); fechar o modal não perde nada — o link "Baixar atestado (PDF)" segue na tela do documento.
+
+## V24 - tela do atestado mostra o PDF, sem repetir os dados
+
+- **Prévia real:** com o PDF liberado, a tela do documento embute o próprio arquivo (`<iframe>` para `GET /api/atestado/documento?taxId=...&inline=1`) com botão de download logo abaixo — nada de repetir nome/CPF/motivo em quadros, já que a etapa anterior já anuncia a disponibilidade.
+- **Modo inline:** a rota de download aceita `inline=1` (`Content-Disposition: inline`); sem o parâmetro, segue como anexo para o botão baixar.
+- **Bloqueado segue igual:** antes do desbloqueio, os quadros de informação e o cadeado de R$ 14,90 continuam.
+
+## V25 - modal embute o PDF
+
+- **Prévia no modal:** junto ao resumo, o modal de liberação agora embute o PDF gerado (`&inline=1`, altura própria no cartão) acima do botão de download — o cliente vê o documento antes de baixar.
+
 ## V16 - atestado salvo no banco ao emitir
 
 - **Tabela:** `db/002_atestado_documentos.sql` cria `atestado_documentos` (Neon/Postgres, mesmo padrão do `db/001_atestado_requests.sql`): `id`, `external_ref` (FK para `atestado_requests`), `cpf_key`, `pdf_data` (bytea), `pdf_sha256` e `issued_at`. Aplique no banco com `psql "$DATABASE_URL" -f db/002_atestado_documentos.sql` (ou pelo SQL Editor do Neon).
