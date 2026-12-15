@@ -454,8 +454,75 @@ input[type="checkbox"] { accent-color: var(--blue); width: 1.05rem; height: 1.05
 
 /* V21 - envio de comprovante (R2) na tela do Pix */
 .receiptUpload{display:grid;gap:10px;margin-top:4px}
-.receiptUpload label{font-size:15px;font-weight:700;color:#1d2530}
-.receiptUpload input[type=file]{width:100%}
+.receiptUploadTitle{font-size:15px;font-weight:700;color:var(--ink)}
+.receiptUpload small{font-size:13px;line-height:1.5;color:#6c7c93}
+.receiptUploadButton{
+  width:100%;
+  color:var(--blue-deep);
+  background:var(--pale);
+  border-color:var(--blue);
+}
+.receiptUploadButton:hover:not(:disabled){background:var(--paper);border-color:var(--blue-deep)}
+.receiptUploadButton .assetIcon{font-size:1.15rem}
+.receiptUpload .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* V23 - modal do atestado liberado (pagamento + comprovante confirmados) */
+.certModalOverlay{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.55)}
+.certModal{position:relative;width:min(480px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:24px;padding:28px 24px;text-align:center}
+.certModalClose{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px;line-height:1;color:#6c7c93;cursor:pointer}
+.certModal .thanksCheck{margin:0 auto 12px}
+.certModal h3{margin:0 0 8px;font-size:22px;color:#1d2530}
+.certModal .docBox{text-align:left;margin:16px 0}
+.certDownload{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:4px}
+.certModal .linkButton{margin-top:10px}
+.certModalSummary,.certModalPreview,.certModalActions{display:contents}
 @media(max-width:700px){
-  .receiptUpload label{font-size:15px}
+  .certModal{padding:22px 18px}
+  .certModal h3{font-size:20px}
+}
+
+/* V24 - prévia do PDF na tela do atestado */
+.certPreview{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.docScreen .certDownload{margin-top:14px}
+.certModal .certPreview{height:420px;margin-top:4px}
+@media (min-width: 48.0625rem) {
+  .certModal {
+    width: min(62rem, 100%);
+    padding: 2.25rem 1.75rem 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    grid-template-areas: "preview summary" "preview actions";
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+    text-align: left;
+  }
+  .certModalSummary { display: block; grid-area: summary; }
+  .certModalSummary .thanksCheck {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 0 0 .8rem;
+    border-radius: 50%;
+    background: var(--pale);
+  }
+  .certModalSummary h3 { font-size: clamp(1.5rem, 2.25vw, 2rem); }
+  .certModalPreview {
+    display: grid;
+    grid-area: preview;
+    min-width: 0;
+    min-height: 18rem;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .certModalPreview .pixStatus { place-self: center; }
+  .certModal .certPreview {
+    display: block;
+    height: clamp(25rem, 64vh, 36rem);
+    margin-top: 0;
+  }
+  .certModalActions { display: block; grid-area: actions; text-align: center; }
+}
+@media(max-width:700px){
+  .certPreview{height:520px}
 }

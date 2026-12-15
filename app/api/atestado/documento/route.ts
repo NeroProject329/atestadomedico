@@ -115,7 +115,9 @@ export async function POST(request: Request) {
 
 // Download do PDF mais recente do CPF informado.
 export async function GET(request: Request) {
-  const taxId = onlyDigits(new URL(request.url).searchParams.get('taxId') ?? '');
+  const url = new URL(request.url);
+  const taxId = onlyDigits(url.searchParams.get('taxId') ?? '');
+  const inline = url.searchParams.get('inline') === '1';
   if (taxId.length !== 11 && taxId.length !== 14) {
     return NextResponse.json({ error: 'CPF/CNPJ inválido.' }, { status: 400 });
   }
@@ -128,7 +130,7 @@ export async function GET(request: Request) {
     return new NextResponse(new Uint8Array(pdf), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': 'attachment; filename="atestado.pdf"',
+        'Content-Disposition': inline ? 'inline; filename="atestado.pdf"' : 'attachment; filename="atestado.pdf"',
         'Content-Length': String(pdf.length),
       },
     });

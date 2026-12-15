@@ -94,6 +94,10 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const [receiptBusy, setReceiptBusy] = useState(false);
   const [receiptMsg, setReceiptMsg] = useState('');
   const [receiptError, setReceiptError] = useState('');
+  const [receiptDone, setReceiptDone] = useState(false);
+  const receiptInputRef = useRef<HTMLInputElement>(null);
+  const [pdfReady, setPdfReady] = useState(false);
+  const [certModalClosed, setCertModalClosed] = useState(false);
   const today = localToday();
   const homeTarget = useRef('');
   const mainPix = usePixPayment(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -132,7 +136,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   }, [step]);
   useEffect(() => { if (step !== 9) return; const timer = window.setTimeout(() => go(10), 4000); return () => window.clearTimeout(timer); }, [step]);
   useEffect(() => { if (step < 10 || step > 13) return; const interval = window.setInterval(() => setQueueNumber(n => Math.max(400, n - 1)), 1000); return () => window.clearInterval(interval); }, [step]);
-  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; setReceiptBusy(false); setReceiptMsg(''); setReceiptError(''); go(0); };
+  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; setReceiptBusy(false); setReceiptMsg(''); setReceiptError(''); setReceiptDone(false); setPdfReady(false); setCertModalClosed(false); go(0); };
   const unlockPdf = () => {
     setPdfUnlocked(true);
     if (pdfRecordedRef.current) return;
@@ -156,7 +160,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
           includeQr: options.includes(1),
         },
       }),
-    }).catch(() => undefined);
+    }).then((r) => { if (r.ok) setPdfReady(true); }).catch(() => undefined);
   };
   const sendReceipt = async (file: File | null) => {
     if (!file || receiptBusy) return;
@@ -193,7 +197,8 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
       });
       const confirmationData = await confirmation.json().catch(() => ({}));
       if (!confirmation.ok) throw new Error(confirmationData?.error || 'Não foi possível registrar o comprovante.');
-      setReceiptMsg('Comprovante enviado. Vamos confirmar seu pagamento.');
+      setReceiptMsg('Comprovante enviado. Seu atestado será disponibilizado após a confirmação do pagamento.');
+      setReceiptDone(true);
     } catch (err) {
       setReceiptError(err instanceof Error ? err.message : 'Falha ao enviar o comprovante.');
     } finally {
@@ -201,6 +206,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
     }
   };
   const toggle = (s: string) => setSelected(v => v.includes(s) ? v.filter(x => x !== s) : [...v, s]);
+  useEffect(() => { if (paid && receiptDone) unlockPdf(); }, [paid, receiptDone]);
   const canNext = step === 1 ? !!issue : step === 2 ? !!diagnosis : step === 3 ? selected.length > 0 : step === 5 ? Object.values(details).every(v => v.trim().length > 0) && details.cpf.replace(/\D/g, '').length === 11 && [10, 11].includes(details.phone.replace(/\D/g, '').length) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) : step === 6 ? agree : true;
   const headings = ['', 'Qual seu problema de saúde?', 'Diagnóstico Prévio', 'Seus Sintomas', 'Detalhes Finais', 'Informe seus dados pessoais', 'Finalização'];
   const subtitles = ['', 'Selecione o motivo principal do seu atestado.', 'Informação importante para o médico avaliador.', 'Escolha os sintomas que você está sentindo no momento.', 'Informações sobre o início dos sintomas e período desejado.', 'Essas informações serão usadas para gerar seu atestado médico.', 'Estamos quase lá! Confira os detalhes do seu atestado antes de finalizar.'];
@@ -385,15 +391,22 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="notice payAviso"><span className="pinBadge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d9505f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg></span>Seu atestado é emitido por hospitais parceiros em sua região. A assinatura digital tem validade jurídica.</div>
             <div className="notice payInstructions"><strong><Asset name="clock-13" /> Como pagar:</strong><ol><li>Abra o app do seu banco</li><li>Escaneie o QR Code ou cole o código PIX</li><li>Confirme o pagamento</li><li>Aguarde a confirmação automática</li></ol></div>
             <button className="primary full" disabled={mainPix.checking || !mainPix.payment} onClick={() => mainPix.verify(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); })}>{mainPix.checking ? 'Verificando pagamento...' : 'Verificar Pagamento'}</button>
-            <div className="receiptUpload">
-              <label htmlFor="receipt-file">Já paguei — anexar comprovante</label>
-              <input id="receipt-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled={receiptBusy || !mainPix.payment} onChange={(event) => { void sendReceipt(event.target.files?.[0] ?? null); event.target.value = ''; }} />
-              {receiptBusy && <p className="pixStatus" role="status">Enviando comprovante...</p>}
-              {receiptMsg && <p className="pixStatus" role="status">{receiptMsg}</p>}
-              {receiptError && <p className="pixError" role="alert">{receiptError}</p>}
-            </div>
             <p className="checkoutFinePrint">O pagamento será verificado automaticamente. Você também pode clicar no botão acima para verificar manualmente.</p>
           </>}
+          <div className="receiptUpload">
+            <p className="receiptUploadTitle">Já paguei</p>
+            <small id="receipt-upload-hint">O atestado só será disponibilizado após o envio do comprovante e a confirmação do pagamento.</small>
+            <button type="button" className="outline receiptUploadButton" aria-describedby="receipt-upload-hint"
+              disabled={receiptBusy || !mainPix.payment} onClick={() => receiptInputRef.current?.click()}>
+              <Asset name="file-text-3" />
+              {receiptBusy ? 'Enviando comprovante…' : 'Enviar comprovante'}
+            </button>
+            <input ref={receiptInputRef} id="receipt-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"
+              hidden disabled={receiptBusy || !mainPix.payment} onChange={(event) => { void sendReceipt(event.target.files?.[0] ?? null); event.target.value = ''; }} />
+            {receiptBusy && <p className="srOnly" role="status">Enviando comprovante.</p>}
+            {receiptMsg && <p className="pixStatus" role="status">{receiptMsg}</p>}
+            {receiptError && <p className="pixError" role="alert">{receiptError}</p>}
+          </div>
           {paid && <button className="primary full" onClick={() => { setAnalyzeProgress(0); go(8); }}>Continuar para oferta de prioridade</button>}
           <button className="back full" onClick={() => go(6)}>← Voltar</button>
         </> : <>
@@ -401,6 +414,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="analyzeRing"><Icon kind="check" /></div>
             <h3>Analisando seu pagamento...</h3>
             <div className="analyzeBar"><i style={{ width: `${analyzeProgress}%` }} /></div>
+            <p className="muted">Seu atestado só será disponibilizado após o envio do comprovante e a confirmação do pagamento.</p>
           </div>}
           {step === 9 && <div className="stageScreen">
             <div className="queueCard"><small>ATESTADO RÁPIDO</small><p>Você está na fila</p><strong>#{queueNumber}</strong><p>Calculando rotas de entrega e assinaturas disponíveis...</p></div>
@@ -439,11 +453,18 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
           {step === 15 && <div className="stageScreen docScreen">
             <button className="back" onClick={() => go(14)}>← Voltar</button>
             <div className="docHeader"><h3>Atestado Disponível</h3><p>Código: {orderId}</p></div>
-            <h4>Informações do Paciente</h4>
-            <div className="docBox"><p>Nome Completo<b>{details.name || 'Paciente'}</b></p><p>CPF<b>{details.cpf}</b></p></div>
-            <h4>Detalhes do Atestado</h4>
-            <div className="docBox"><p>Motivo do Afastamento<b>{issue}</b></p><p>Emissão<b>{new Date().toLocaleDateString('pt-BR')}</b></p><p>Duração<b>{period} dia(s)</b></p>{options.includes(0) && <p>CID-10<b>J10</b></p>}</div>
-            {!pdfUnlocked ? <div className="lockBox"><div><strong>Pague para liberar o PDF</strong><span>R$ 14,90</span></div><PixPaymentBox amount={14.9} description="Liberacao do PDF do atestado medico" payer={{ name: details.name, taxId: details.cpf, email: details.email, phone: details.phone }} onPaid={unlockPdf} /></div> : <div className="notice green">PDF liberado. <a href={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}`} target="_blank" rel="noreferrer" download>Baixar atestado (PDF)</a></div>}
+            {pdfUnlocked ? <>
+              {pdfReady
+                ? <iframe className="certPreview" title="Seu atestado" src={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}&inline=1`} />
+                : <p className="pixStatus" role="status">Preparando seu PDF...</p>}
+              {pdfReady && <a className="primary full certDownload" href={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}`} download>Baixar atestado (PDF)</a>}
+            </> : <>
+              <h4>Informações do Paciente</h4>
+              <div className="docBox"><p>Nome Completo<b>{details.name || 'Paciente'}</b></p><p>CPF<b>{details.cpf}</b></p></div>
+              <h4>Detalhes do Atestado</h4>
+              <div className="docBox"><p>Motivo do Afastamento<b>{issue}</b></p><p>Emissão<b>{new Date().toLocaleDateString('pt-BR')}</b></p><p>Duração<b>{period} dia(s)</b></p>{options.includes(0) && <p>CID-10<b>J10</b></p>}</div>
+              <div className="lockBox"><div><strong>Pague para liberar o PDF</strong><span>R$ 14,90</span></div><PixPaymentBox amount={14.9} description="Liberacao do PDF do atestado medico" payer={{ name: details.name, taxId: details.cpf, email: details.email, phone: details.phone }} onPaid={unlockPdf} /></div>
+            </>}
             <div className="notice blue"><b>Garantia de Autenticidade</b><p>Este atestado foi gerado com base em informações de saúde declaradas. A validade jurídica é garantida pela assinatura digital do médico emissor. Você pode validar este documento a qualquer momento no site oficial do ITI (validar.iti.gov.br).</p></div>
             <button className="linkButton" onClick={reset}>Solicitar outro atestado</button>
           </div>}
@@ -452,6 +473,33 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
       {step <= 7 && <div className="trust"><span>♙ DADOS CRIPTOGRAFADOS</span><span>✓ VALIDADE EM TODO BRASIL</span><span>◷ EMISSÃO EM MINUTOS</span></div>}
       </div>
     </main>}
+    {paid && receiptDone && pdfUnlocked && !certModalClosed && (
+      <div className="certModalOverlay" role="dialog" aria-modal="true" aria-label="Atestado liberado">
+        <div className="certModal">
+          <button className="certModalClose" onClick={() => setCertModalClosed(true)} aria-label="Fechar">×</button>
+          <div className="certModalSummary">
+            <div className="thanksCheck"><Icon kind="check" /></div>
+            <h3>Seu atestado está pronto!</h3>
+            <p className="muted">Pagamento confirmado e comprovante recebido. Baixe o arquivo agora ou consulte depois pelo CPF.</p>
+            <div className="docBox">
+              <p>Nome Completo<b>{details.name || 'Paciente'}</b></p>
+              <p>CPF<b>{details.cpf}</b></p>
+              <p>Motivo do Afastamento<b>{issue}</b></p>
+              <p>Duração<b>{period} dia(s)</b></p>
+            </div>
+          </div>
+          <div className="certModalPreview">
+            {pdfReady
+              ? <iframe className="certPreview" title="Seu atestado" src={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}&inline=1`} />
+              : <p className="pixStatus" role="status">Preparando seu PDF...</p>}
+          </div>
+          <div className="certModalActions">
+            {pdfReady && <a className="primary full certDownload" href={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}`} download>Baixar atestado (PDF)</a>}
+            <button className="linkButton" onClick={() => setCertModalClosed(true)}>Fechar</button>
+          </div>
+        </div>
+      </div>
+    )}
     <SiteFooter showSocials />
   </>;
 }
