@@ -72,4 +72,31 @@ Estilos mobile ajustados aos valores medidos em `atestadomedico.org` em viewport
 - **Cobertura:** o pagamento principal e as três cobranças adicionais (R$ 19,90, R$ 9,90 e R$ 14,90) usam o mesmo mecanismo. Os botões manuais "Já paguei"/"Liberar PDF" seguem como fallback de demonstração.
 - **CSS:** bloco `/* V15 */` ao final de `app/globals.css` para o cartão de agradecimento. `tsc` e `build` continuam passando.
 
+## V17 - PDF do atestado gerado dos dados do formulário
+
+- **Modelo:** o PDF de referência (1 página A4, sem campos de formulário) foi recriado com `pdf-lib` em `app/lib/atestado-pdf.ts` — dependência nova: `pdf-lib`. O documento é desenhado do zero no servidor a cada emissão, sem sobrepor texto no arquivo de exemplo.
+- **Mapeamento:** nome ← `details.name`; CPF ← `details.cpf`; cidade/UF ← `details.city`/`details.state`; motivo do afastamento ← `issue`; sintomas ← `selected`; início dos sintomas ← `date` (padrão: hoje); período ← `period` (1 a 15 dias, com número e extenso, ex.: "3 (três) dias"); código do atestado ← `externalRef` da cobrança principal.
+- **CID:** mapa por motivo em `atestado-pdf.ts` (`U07.1` coronavírus, `F43.9` estresse, `G43.9` enxaqueca, `M54.9` dor nas costas, `N94.6` cólica menstrual, `N30.9` cistite, `J00` resfriado/gripe, `A09.9` gastroenterite), impresso como `CID: ...` somente quando o extra CID está selecionado e o motivo tem código ("Outros" não imprime CID).
+- **Data e hora:** sempre o momento atual no servidor, em `America/Sao_Paulo` — atendimento, fecho ("{cidade} - {UF}, {data}"), "Emitido em" e assinatura eletrônica.
+- **Médico emissor:** nome/CRM ficam na constante `MEDICO` em `atestado-pdf.ts`, marcada `// FILL:` — o formulário não coleta médico. Vazio, a linha do nome/CRM é omitida do PDF (nenhum profissional é inventado).
+- **Rota:** `POST /api/atestado/documento` aceita `document` (campos do formulário) e gera o PDF antes de gravar em `atestado_documentos`; `pdfBase64` direto continua aceito. `GET /api/atestado/documento?taxId=...` devolve o PDF mais recente do CPF para download.
+- **Funil:** `unlockPdf` envia os campos do formulário na emissão; a tela do atestado mostra o link "Baixar atestado (PDF)".
+
+## V18 - PDF sobre o modelo oficial, só trocando os valores
+
+- **Fundo = modelo:** `app/lib/atestado-template.ts` guarda o PDF de referência em base64 (1 página A4). `generateAtestadoPdf` em `app/lib/atestado-pdf.ts` embute essa página com `embedPdf` do `pdf-lib` e redesenha apenas os trechos variáveis nos lugares medidos do modelo (retângulos brancos sobre nome, parágrafo, CID, fecho, "Emitido em" e assinatura). Todo o restante — logos, QR codes, regras, título, nota legal e bloco de assinatura — permanece exatamente como no modelo.
+- **Trocas:** nome (caixa alta, ao lado de "PARA" e no parágrafo), CPF no lugar do CNS, período com extenso ("3 (três) dias"), CID do mapa por motivo (só com o extra CID; sem ele, a linha é apenas coberta), cidade/UF no fecho, e data/hora atuais (`America/Sao_Paulo`) no fecho, em "Emitido em" e na assinatura. No parágrafo, a data é a do início dos sintomas (`date`, padrão hoje) com a hora atual.
+- **Motivo/sintomas:** o modelo não tem campo para eles; quando preenchidos, entram como linhas logo abaixo do CID, sem alterar o restante.
+
+## V19 - início dos sintomas separado do atendimento
+
+- **Datas distintas:** no parágrafo, "foi atendido(a) ... na data" é sempre hoje com a hora atual (o dia em que pegou o atestado), igual ao fecho, "Emitido em" e assinatura. O início dos sintomas (`date` do formulário, padrão hoje) virou linha própria ("Início dos sintomas: DD/MM/AAAA") junto de motivo/sintomas — ex.: sintomas desde o dia 13, atendimento e emissão no dia 15.
+
+## V16 - atestado salvo no banco ao emitir
+
+- **Tabela:** `db/002_atestado_documentos.sql` cria `atestado_documentos` (Neon/Postgres, mesmo padrão do `db/001_atestado_requests.sql`): `id`, `external_ref` (FK para `atestado_requests`), `cpf_key`, `pdf_data` (bytea), `pdf_sha256` e `issued_at`. Aplique no banco com `psql "$DATABASE_URL" -f db/002_atestado_documentos.sql` (ou pelo SQL Editor do Neon).
+- **Gravação:** `recordIssuedAtestado` em `app/lib/atestado-store.ts` resolve a solicitação pelo `external_ref` (ou a mais recente do mesmo `cpf_key`), insere a linha ligada ao CPF — nunca em claro, só o HMAC `cpf_key` — e marca `issuance_status = 'ISSUED'` em `atestado_requests`. O `pdfBase64` é opcional: quando um gerador de PDF enviar os bytes, eles são gravados em `pdf_data` com o SHA-256 em `pdf_sha256` (limite de 5 MB validado na rota).
+- **Rota:** `POST /api/atestado/documento` recebe `{ taxId, externalRef?, pdfBase64? }`, valida CPF/CNPJ e responde 201; sem `DATABASE_URL` responde 503. Hoje o funil não gera arquivo PDF (o desbloqueio é uma tela), então a emissão é registrada sem bytes; o campo já aceita o arquivo quando o gerador existir.
+- **Funil:** ao liberar o PDF (pagamento de R$ 14,90 ou botão de demonstração), `unlockPdf` chama a rota uma única vez por solicitação, sem bloquear a tela se o banco estiver fora.
+
 

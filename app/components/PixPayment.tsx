@@ -25,7 +25,7 @@ export function usePixPayment(onPaid?: () => void) {
 
   useEffect(() => { onPaidRef.current = onPaid; }, [onPaid]);
 
-  const create = useCallback((amount: number, description: string, payer: AvenPayer) => {
+  const create = useCallback((amount: number, description: string, payer: AvenPayer, recordIssuanceRequest = false) => {
     if (inFlight.current) return inFlight.current;
     setLoading(true);
     setError('');
@@ -38,7 +38,7 @@ export function usePixPayment(onPaid?: () => void) {
         const response = await fetch('/api/payment', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ amount, description, payer }),
+          body: JSON.stringify({ amount, description, payer, recordIssuanceRequest }),
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {

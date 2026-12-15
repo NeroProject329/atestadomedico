@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { AVEN_WEBHOOK_SECRET } from '../../../lib/aven-server';
+import { AVEN_API_KEY, AVEN_WEBHOOK_SECRET, fetchAvenPayment } from '../../../lib/aven-server';
+import { hasAtestadoRequest, updateAtestadoPix } from '../../../lib/atestado-store';
 import { getPaymentStatus, setPaymentStatus } from '../../../lib/payment-store';
 
 // HMAC usa node:crypto — precisa do runtime Node.
@@ -39,9 +40,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ received: true });
   }
 
-  const payment = parsed as Record<string, unknown>;
+  let payment = parsed as Record<string, unknown>;
   const id = text(payment.id);
-  if (!id) return NextResponse.json({ received: true });
+  if (!id || !/^[a-zA-Z0-9_-]{1,64}$/.test(id)) return NextResponse.json({ received: true });
+
+  try {
+    const tracked = await hasAtestadoRequest(id, text(payment.externalRef));
+    if (tracked) {
+      // O notificationUrl recebe notificações sem assinatura. Confirme na AVEN antes de gravar no Neon.
+      if (!signature || !AVEN_WEBHOOK_SECRET) {
+        if (!AVEN_API_KEY) throw new Error('Chave da AVEN não configurada.');
+        const response = await fetchAvenPayment(id);
+        if (!response.ok) throw new Error('Falha ao verificar o pagamento na AVEN.');
+        payment = await response.json();
+        if (payment.id !== id || !text(payment.status)) throw new Error('Resposta de pagamento inválida.');
+      }
+      const confirmedStatus = text(payment.status);
+      if (confirmedStatus) {
+        await updateAtestadoPix(id, confirmedStatus, text(payment.externalRef));
+      }
+    }
+  } catch {
+    return NextResponse.json({ error: 'Falha ao sincronizar o Pix da solicitação.' }, { status: 500 });
+  }
 
   const status = text(payment.status) ?? '';
   const current = await getPaymentStatus(id).catch(() => null);

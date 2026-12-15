@@ -14,6 +14,7 @@ export type CreatePixInput = {
   amount: number; // valor em reais; a Aven recebe centavos
   description: string;
   payer: AvenPayer;
+  recordIssuanceRequest?: boolean;
 };
 
 export type PixPaymentData = {

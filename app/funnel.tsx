@@ -90,6 +90,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const [analyzeProgress, setAnalyzeProgress] = useState(0);
   const [queueNumber, setQueueNumber] = useState(512);
   const [pdfUnlocked, setPdfUnlocked] = useState(false);
+  const pdfRecordedRef = useRef(false);
   const today = localToday();
   const homeTarget = useRef('');
   const mainPix = usePixPayment(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -115,6 +116,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
       total,
       `Atestado médico online - ${period} ${period === 1 ? 'dia' : 'dias'} - ${details.name.trim()}`,
       { name: details.name, taxId: details.cpf, email: details.email, phone: details.phone },
+      true,
     );
     setProcessing(false);
     if (result) go(7);
@@ -127,7 +129,31 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   }, [step]);
   useEffect(() => { if (step !== 9) return; const timer = window.setTimeout(() => go(10), 4000); return () => window.clearTimeout(timer); }, [step]);
   useEffect(() => { if (step < 10 || step > 13) return; const interval = window.setInterval(() => setQueueNumber(n => Math.max(400, n - 1)), 1000); return () => window.clearInterval(interval); }, [step]);
-  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); go(0); };
+  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; go(0); };
+  const unlockPdf = () => {
+    setPdfUnlocked(true);
+    if (pdfRecordedRef.current) return;
+    pdfRecordedRef.current = true;
+    void fetch('/api/atestado/documento', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        taxId: details.cpf,
+        externalRef: mainPix.payment?.externalRef ?? null,
+        document: {
+          name: details.name,
+          cpf: details.cpf,
+          city: details.city,
+          state: details.state,
+          issue,
+          symptoms: selected,
+          onsetDate: date || today,
+          periodDays: period,
+          includeCid: options.includes(0),
+        },
+      }),
+    }).catch(() => undefined);
+  };
   const toggle = (s: string) => setSelected(v => v.includes(s) ? v.filter(x => x !== s) : [...v, s]);
   const canNext = step === 1 ? !!issue : step === 2 ? !!diagnosis : step === 3 ? selected.length > 0 : step === 5 ? Object.values(details).every(v => v.trim().length > 0) && details.cpf.replace(/\D/g, '').length === 11 && [10, 11].includes(details.phone.replace(/\D/g, '').length) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) : step === 6 ? agree : true;
   const headings = ['', 'Qual seu problema de saúde?', 'Diagnóstico Prévio', 'Seus Sintomas', 'Detalhes Finais', 'Informe seus dados pessoais', 'Finalização'];
@@ -365,7 +391,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="docBox"><p>Nome Completo<b>{details.name || 'Paciente'}</b></p><p>CPF<b>{details.cpf}</b></p></div>
             <h4>Detalhes do Atestado</h4>
             <div className="docBox"><p>Motivo do Afastamento<b>{issue}</b></p><p>Emissão<b>{new Date().toLocaleDateString('pt-BR')}</b></p><p>Duração<b>{period} dia(s)</b></p>{options.includes(0) && <p>CID-10<b>J10</b></p>}</div>
-            {!pdfUnlocked ? <div className="lockBox"><div><strong>Pague para liberar o PDF</strong><span>R$ 14,90</span></div><PixPaymentBox amount={14.9} description="Liberacao do PDF do atestado medico" payer={{ name: details.name, taxId: details.cpf, email: details.email, phone: details.phone }} onPaid={() => setPdfUnlocked(true)} /><button className="primary full" onClick={() => setPdfUnlocked(true)}>Liberar PDF — R$ 14,90</button></div> : <div className="notice green">PDF liberado. Seu download está pronto.</div>}
+            {!pdfUnlocked ? <div className="lockBox"><div><strong>Pague para liberar o PDF</strong><span>R$ 14,90</span></div><PixPaymentBox amount={14.9} description="Liberacao do PDF do atestado medico" payer={{ name: details.name, taxId: details.cpf, email: details.email, phone: details.phone }} onPaid={unlockPdf} /><button className="primary full" onClick={unlockPdf}>Liberar PDF — R$ 14,90</button></div> : <div className="notice green">PDF liberado. <a href={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}`} target="_blank" rel="noreferrer" download>Baixar atestado (PDF)</a></div>}
             <div className="notice blue"><b>Garantia de Autenticidade</b><p>Este atestado foi gerado com base em informações de saúde declaradas. A validade jurídica é garantida pela assinatura digital do médico emissor. Você pode validar este documento a qualquer momento no site oficial do ITI (validar.iti.gov.br).</p></div>
             <button className="linkButton" onClick={reset}>Solicitar outro atestado</button>
           </div>}

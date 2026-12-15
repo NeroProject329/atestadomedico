@@ -25,3 +25,12 @@ export function avenHeaders() {
     Authorization: `Bearer ${AVEN_API_KEY}`,
   };
 }
+import { AVEN_BASE_URL } from './aven';
+
+
+export function fetchAvenPayment(id: string) {
+  return fetch(`${AVEN_BASE_URL}/payment/${encodeURIComponent(id)}`, {
+    headers: avenHeaders(),
+    cache: 'no-store',
+  });
+}

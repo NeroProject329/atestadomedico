@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { AVEN_BASE_URL } from '../../../lib/aven';
-import { AVEN_API_KEY, MISSING_KEY_MESSAGE, avenHeaders } from '../../../lib/aven-server';
+import { AVEN_API_KEY, MISSING_KEY_MESSAGE, fetchAvenPayment } from '../../../lib/aven-server';
+import { updateAtestadoPix } from '../../../lib/atestado-store';
 
 // Consulta manual de status. Em produção, a Aven recomenda consumir o webhook
 // (payment.paid / payment.refused) em vez de consultar repetidamente este endpoint.
@@ -15,16 +15,21 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   }
 
   try {
-    const response = await fetch(`${AVEN_BASE_URL}/payment/${encodeURIComponent(id)}`, {
-      headers: avenHeaders(),
-      cache: 'no-store',
-    });
+    const response = await fetchAvenPayment(id);
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       return NextResponse.json(
         { error: typeof data?.message === 'string' ? data.message : 'Não foi possível consultar o pagamento.' },
         { status: response.status },
       );
+    }
+
+    if (data.id === id && typeof data.status === 'string' && data.status) {
+      try {
+        await updateAtestadoPix(id, data.status, typeof data.externalRef === 'string' ? data.externalRef : null);
+      } catch {
+        console.error('Falha ao atualizar o Pix da solicitação de atestado.');
+      }
     }
 
     return NextResponse.json({

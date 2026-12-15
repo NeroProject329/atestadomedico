@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { AVEN_BASE_URL, avenPhone, makeExternalRef, onlyDigits, type CreatePixInput, type PixPaymentData } from '../../lib/aven';
 import { AVEN_API_KEY, AVEN_NOTIFICATION_URL, MISSING_KEY_MESSAGE, avenHeaders } from '../../lib/aven-server';
+import { recordAtestadoRequest, updateAtestadoPix } from '../../lib/atestado-store';
 
 // Cria uma cobrança PIX na Aven. A chave de API é lida apenas no servidor.
 export async function POST(request: Request) {
@@ -44,6 +45,14 @@ export async function POST(request: Request) {
   const externalRef = makeExternalRef();
   const itemName = description.length > 120 ? description.slice(0, 120) : description;
 
+  if (body.recordIssuanceRequest === true) {
+    try {
+      await recordAtestadoRequest(externalRef, taxId);
+    } catch {
+      return NextResponse.json({ error: 'Não foi possível registrar a solicitação de atestado.' }, { status: 503 });
+    }
+  }
+
   try {
     const response = await fetch(`${AVEN_BASE_URL}/payment`, {
       method: 'POST',
@@ -70,16 +79,29 @@ export async function POST(request: Request) {
     }
 
     const pixCode = data?.data?.copypaste;
+    const id = typeof data?.id === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(data.id) ? data.id : null;
+    const status = typeof data?.status === 'string' && data.status ? data.status : 'PENDING';
+    if (id && body.recordIssuanceRequest === true) {
+      try {
+        await updateAtestadoPix(id, status, externalRef);
+      } catch {
+        // A cobrança já existe. Preserve o QR e deixe o webhook reconciliar pela referência.
+        console.error('Falha ao vincular Pix à solicitação de atestado.');
+      }
+    }
     if (typeof pixCode !== 'string' || !pixCode) {
       return NextResponse.json({ error: 'A Aven não retornou o código Copia e Cola do Pix.' }, { status: 502 });
     }
+    if (!id) {
+      return NextResponse.json({ error: 'A Aven não retornou o identificador do pagamento.' }, { status: 502 });
+    }
 
     const result: PixPaymentData = {
-      id: data.id,
+      id,
       pixCode,
       amount: data.amount ?? amountCents,
       externalRef: data.externalRef ?? externalRef,
-      status: data.status ?? 'PENDING',
+      status,
     };
     return NextResponse.json(result);
   } catch {
