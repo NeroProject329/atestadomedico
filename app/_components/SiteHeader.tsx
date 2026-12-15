@@ -34,7 +34,7 @@ export default function SiteHeader({ current, onHome }: { current?: string; onHo
       <a className="skipLink" href="#conteudo">Ir para o conteúdo</a>
       <nav className="nav" aria-label="Navegação principal">
         <a className="brand" href="/" onClick={event => followLink(event, '/')}>
-          <span className="logo"><img src="/assets/file-text-3.svg" alt="" /></span>
+          <span className="logo"><img src="/assets/logo-svg.svg" alt="" /></span>
           Atestado Rápido
         </a>
         <div className="navlinks">
