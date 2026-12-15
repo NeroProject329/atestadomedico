@@ -92,6 +92,19 @@ Estilos mobile ajustados aos valores medidos em `atestadomedico.org` em viewport
 
 - **Datas distintas:** no parágrafo, "foi atendido(a) ... na data" é sempre hoje com a hora atual (o dia em que pegou o atestado), igual ao fecho, "Emitido em" e assinatura. O início dos sintomas (`date` do formulário, padrão hoje) virou linha própria ("Início dos sintomas: DD/MM/AAAA") junto de motivo/sintomas — ex.: sintomas desde o dia 13, atendimento e emissão no dia 15.
 
+## V20 - PDF só após pagamento aprovado; CID/QR fiéis às opções
+
+- **Trava de pagamento:** `POST /api/atestado/documento` confere o `pix_status` da solicitação (`getRequestPixStatus` em `app/lib/atestado-store.ts`) e só gera/grava com `PAID` — sem pagamento confirmado responde 403, sem banco 503. O botão de demonstração "Liberar PDF" (sem pagamento) foi removido do funil; o desbloqueio acontece pelo Pix (webhook ou verificação manual aprovada).
+- **Extras do checkout:** `includeCid` (opção 0) e `includeQr` (opção 1) vão no payload e mandam no PDF — sem CID selecionado a linha some; sem QR selecionado os dois QR codes do modelo são cobertos (retângulos brancos nas posições medidas: superior direito e inferior). Com QR selecionado, permanecem os QRs do modelo.
+
+## V21 - comprovante de pagamento em R2
+
+- **Motivo:** imagem de comprovante (1–5 MB) não vai para o banco; o Neon guarda só metadados e o arquivo fica no Cloudflare R2 (API S3, bucket privado).
+- **Tabela:** `db/003_comprovantes.sql` — `id`, `external_ref` (FK), `cpf_key`, `object_key` único, `mime_type`, `size_bytes`, `sha256`, `status` (`PENDING`/`APPROVED`/`REJECTED`) e `created_at`, nos mesmos moldes de `atestado_documentos`.
+- **Cliente:** `app/lib/r2.ts` lê `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` e `R2_BUCKET` no servidor (SDK `@aws-sdk/client-s3` + `@aws-sdk/s3-request-presigner`, dependências novas); sem elas, as rotas respondem 503.
+- **Upload pré-assinado:** `POST /api/comprovante/upload-url` valida CPF, tipo (JPEG/PNG/WebP/PDF) e tamanho (≤10 MB) e devolve um PUT assinado de 10 min para `comprovantes/{externalRef}/{uuid}.ext` — a imagem vai do navegador direto ao R2. `POST /api/comprovante/confirm` confere o objeto (HEAD), calcula o SHA-256, grava a linha `PENDING` e apaga objeto inválido.
+- **Funil:** o bloco "Já paguei — anexar comprovante" na tela do Pix pede a URL, envia o arquivo e confirma; enviar o comprovante **não** aprova o pagamento sozinho (fica `PENDING` para revisão; a geração do PDF segue exigindo Pix `PAID`).
+
 ## V16 - atestado salvo no banco ao emitir
 
 - **Tabela:** `db/002_atestado_documentos.sql` cria `atestado_documentos` (Neon/Postgres, mesmo padrão do `db/001_atestado_requests.sql`): `id`, `external_ref` (FK para `atestado_requests`), `cpf_key`, `pdf_data` (bytea), `pdf_sha256` e `issued_at`. Aplique no banco com `psql "$DATABASE_URL" -f db/002_atestado_documentos.sql` (ou pelo SQL Editor do Neon).

@@ -91,6 +91,9 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const [queueNumber, setQueueNumber] = useState(512);
   const [pdfUnlocked, setPdfUnlocked] = useState(false);
   const pdfRecordedRef = useRef(false);
+  const [receiptBusy, setReceiptBusy] = useState(false);
+  const [receiptMsg, setReceiptMsg] = useState('');
+  const [receiptError, setReceiptError] = useState('');
   const today = localToday();
   const homeTarget = useRef('');
   const mainPix = usePixPayment(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -129,7 +132,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   }, [step]);
   useEffect(() => { if (step !== 9) return; const timer = window.setTimeout(() => go(10), 4000); return () => window.clearTimeout(timer); }, [step]);
   useEffect(() => { if (step < 10 || step > 13) return; const interval = window.setInterval(() => setQueueNumber(n => Math.max(400, n - 1)), 1000); return () => window.clearInterval(interval); }, [step]);
-  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; go(0); };
+  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; setReceiptBusy(false); setReceiptMsg(''); setReceiptError(''); go(0); };
   const unlockPdf = () => {
     setPdfUnlocked(true);
     if (pdfRecordedRef.current) return;
@@ -150,9 +153,52 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
           onsetDate: date || today,
           periodDays: period,
           includeCid: options.includes(0),
+          includeQr: options.includes(1),
         },
       }),
     }).catch(() => undefined);
+  };
+  const sendReceipt = async (file: File | null) => {
+    if (!file || receiptBusy) return;
+    setReceiptBusy(true);
+    setReceiptMsg('');
+    setReceiptError('');
+    try {
+      const start = await fetch('/api/comprovante/upload-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          taxId: details.cpf,
+          externalRef: mainPix.payment?.externalRef ?? null,
+          contentType: file.type,
+          size: file.size,
+        }),
+      });
+      const startData = await start.json().catch(() => ({}));
+      if (!start.ok) throw new Error(startData?.error || 'Não foi possível preparar o envio.');
+      const put = await fetch(startData.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type },
+        body: file,
+      });
+      if (!put.ok) throw new Error('Falha ao enviar o comprovante.');
+      const confirmation = await fetch('/api/comprovante/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          taxId: details.cpf,
+          externalRef: mainPix.payment?.externalRef ?? null,
+          objectKey: startData.objectKey,
+        }),
+      });
+      const confirmationData = await confirmation.json().catch(() => ({}));
+      if (!confirmation.ok) throw new Error(confirmationData?.error || 'Não foi possível registrar o comprovante.');
+      setReceiptMsg('Comprovante enviado. Vamos confirmar seu pagamento.');
+    } catch (err) {
+      setReceiptError(err instanceof Error ? err.message : 'Falha ao enviar o comprovante.');
+    } finally {
+      setReceiptBusy(false);
+    }
   };
   const toggle = (s: string) => setSelected(v => v.includes(s) ? v.filter(x => x !== s) : [...v, s]);
   const canNext = step === 1 ? !!issue : step === 2 ? !!diagnosis : step === 3 ? selected.length > 0 : step === 5 ? Object.values(details).every(v => v.trim().length > 0) && details.cpf.replace(/\D/g, '').length === 11 && [10, 11].includes(details.phone.replace(/\D/g, '').length) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) : step === 6 ? agree : true;
@@ -339,7 +385,13 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="notice payAviso"><span className="pinBadge" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d9505f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg></span>Seu atestado é emitido por hospitais parceiros em sua região. A assinatura digital tem validade jurídica.</div>
             <div className="notice payInstructions"><strong><Asset name="clock-13" /> Como pagar:</strong><ol><li>Abra o app do seu banco</li><li>Escaneie o QR Code ou cole o código PIX</li><li>Confirme o pagamento</li><li>Aguarde a confirmação automática</li></ol></div>
             <button className="primary full" disabled={mainPix.checking || !mainPix.payment} onClick={() => mainPix.verify(() => { setPaid(true); window.scrollTo({ top: 0, behavior: 'smooth' }); })}>{mainPix.checking ? 'Verificando pagamento...' : 'Verificar Pagamento'}</button>
-            <div className="receiptMock">Já Paguei (Anexar Comprovante)</div>
+            <div className="receiptUpload">
+              <label htmlFor="receipt-file">Já paguei — anexar comprovante</label>
+              <input id="receipt-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled={receiptBusy || !mainPix.payment} onChange={(event) => { void sendReceipt(event.target.files?.[0] ?? null); event.target.value = ''; }} />
+              {receiptBusy && <p className="pixStatus" role="status">Enviando comprovante...</p>}
+              {receiptMsg && <p className="pixStatus" role="status">{receiptMsg}</p>}
+              {receiptError && <p className="pixError" role="alert">{receiptError}</p>}
+            </div>
             <p className="checkoutFinePrint">O pagamento será verificado automaticamente. Você também pode clicar no botão acima para verificar manualmente.</p>
           </>}
           {paid && <button className="primary full" onClick={() => { setAnalyzeProgress(0); go(8); }}>Continuar para oferta de prioridade</button>}
@@ -391,7 +443,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
             <div className="docBox"><p>Nome Completo<b>{details.name || 'Paciente'}</b></p><p>CPF<b>{details.cpf}</b></p></div>
             <h4>Detalhes do Atestado</h4>
             <div className="docBox"><p>Motivo do Afastamento<b>{issue}</b></p><p>Emissão<b>{new Date().toLocaleDateString('pt-BR')}</b></p><p>Duração<b>{period} dia(s)</b></p>{options.includes(0) && <p>CID-10<b>J10</b></p>}</div>
-            {!pdfUnlocked ? <div className="lockBox"><div><strong>Pague para liberar o PDF</strong><span>R$ 14,90</span></div><PixPaymentBox amount={14.9} description="Liberacao do PDF do atestado medico" payer={{ name: details.name, taxId: details.cpf, email: details.email, phone: details.phone }} onPaid={unlockPdf} /><button className="primary full" onClick={unlockPdf}>Liberar PDF — R$ 14,90</button></div> : <div className="notice green">PDF liberado. <a href={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}`} target="_blank" rel="noreferrer" download>Baixar atestado (PDF)</a></div>}
+            {!pdfUnlocked ? <div className="lockBox"><div><strong>Pague para liberar o PDF</strong><span>R$ 14,90</span></div><PixPaymentBox amount={14.9} description="Liberacao do PDF do atestado medico" payer={{ name: details.name, taxId: details.cpf, email: details.email, phone: details.phone }} onPaid={unlockPdf} /></div> : <div className="notice green">PDF liberado. <a href={`/api/atestado/documento?taxId=${encodeURIComponent(details.cpf)}`} target="_blank" rel="noreferrer" download>Baixar atestado (PDF)</a></div>}
             <div className="notice blue"><b>Garantia de Autenticidade</b><p>Este atestado foi gerado com base em informações de saúde declaradas. A validade jurídica é garantida pela assinatura digital do médico emissor. Você pode validar este documento a qualquer momento no site oficial do ITI (validar.iti.gov.br).</p></div>
             <button className="linkButton" onClick={reset}>Solicitar outro atestado</button>
           </div>}

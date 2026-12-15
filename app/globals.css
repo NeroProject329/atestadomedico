@@ -451,3 +451,11 @@ input[type="checkbox"] { accent-color: var(--blue); width: 1.05rem; height: 1.05
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* V21 - envio de comprovante (R2) na tela do Pix */
+.receiptUpload{display:grid;gap:10px;margin-top:4px}
+.receiptUpload label{font-size:15px;font-weight:700;color:#1d2530}
+.receiptUpload input[type=file]{width:100%}
+@media(max-width:700px){
+  .receiptUpload label{font-size:15px}
+}

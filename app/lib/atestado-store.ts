@@ -29,6 +29,24 @@ export async function recordAtestadoRequest(externalRef: string, taxId: string) 
 // e ao external_ref da solicitação. pdfBase64 é opcional: quando o gerador de PDF
 // enviar os bytes, eles são gravados em pdf_data com o sha256 em pdf_sha256.
 // Retorna false quando o banco não está configurado; senão, o external_ref resolvido.
+type SqlClient = NonNullable<ReturnType<typeof database>>;
+
+async function resolveExternalRef(sql: SqlClient, cpfKey: string, externalRef: string | null) {
+  if (externalRef) {
+    const [found] = await sql`
+      SELECT external_ref FROM atestado_requests
+      WHERE external_ref = ${externalRef} LIMIT 1
+    `;
+    if (found) return externalRef;
+  }
+  const [latest] = await sql`
+    SELECT external_ref FROM atestado_requests
+    WHERE cpf_key = ${cpfKey}
+    ORDER BY created_at DESC LIMIT 1
+  `;
+  return (latest?.external_ref as string | undefined) ?? null;
+}
+
 export async function recordIssuedAtestado(input: {
   taxId: string;
   externalRef?: string | null;
@@ -39,22 +57,7 @@ export async function recordIssuedAtestado(input: {
 
   const cpfKey = cpfKeyFor(input.taxId);
 
-  let resolvedRef: string | null = input.externalRef ?? null;
-  if (resolvedRef) {
-    const [found] = await sql`
-      SELECT external_ref FROM atestado_requests
-      WHERE external_ref = ${resolvedRef} LIMIT 1
-    `;
-    if (!found) resolvedRef = null;
-  }
-  if (!resolvedRef) {
-    const [latest] = await sql`
-      SELECT external_ref FROM atestado_requests
-      WHERE cpf_key = ${cpfKey}
-      ORDER BY created_at DESC LIMIT 1
-    `;
-    resolvedRef = latest?.external_ref ?? null;
-  }
+  const resolvedRef = await resolveExternalRef(sql, cpfKey, input.externalRef ?? null);
 
   const pdf = input.pdfBase64 ? Buffer.from(input.pdfBase64, 'base64') : null;
   const pdfHex = pdf ? `\\x${pdf.toString('hex')}` : null;
@@ -138,4 +141,52 @@ export async function getLatestAtestadoPdf(taxId: string): Promise<Buffer | null
     return Buffer.from(hex, 'hex');
   }
   return null;
+}
+
+// Status do Pix da solicitação (por external_ref; na falta dele, o mais recente
+// do mesmo CPF). false = banco não configurado; null = solicitação não encontrada.
+export async function getRequestPixStatus(
+  externalRef: string | null,
+  taxId: string,
+): Promise<string | null | false> {
+  const sql = database();
+  if (!sql) return false;
+
+  if (externalRef) {
+    const [byRef] = await sql`
+      SELECT pix_status FROM atestado_requests
+      WHERE external_ref = ${externalRef} LIMIT 1
+    `;
+    if (byRef) return byRef.pix_status as string;
+  }
+
+  const cpfKey = cpfKeyFor(taxId);
+  const [latest] = await sql`
+    SELECT pix_status FROM atestado_requests
+    WHERE cpf_key = ${cpfKey}
+    ORDER BY created_at DESC LIMIT 1
+  `;
+  return (latest?.pix_status as string | undefined) ?? null;
+}
+
+// Registra o comprovante enviado: o arquivo fica no R2; aqui ficam só os
+// metadados, ligados ao CPF (cpf_key) e à solicitação quando ela existir.
+export async function recordComprovante(input: {
+  taxId: string;
+  externalRef: string | null;
+  objectKey: string;
+  mimeType: string;
+  sizeBytes: number;
+  sha256: string | null;
+}): Promise<boolean> {
+  const sql = database();
+  if (!sql) return false;
+
+  const cpfKey = cpfKeyFor(input.taxId);
+  const resolvedRef = await resolveExternalRef(sql, cpfKey, input.externalRef);
+  await sql`
+    INSERT INTO comprovantes (external_ref, cpf_key, object_key, mime_type, size_bytes, sha256)
+    VALUES (${resolvedRef}, ${cpfKey}, ${input.objectKey}, ${input.mimeType}, ${input.sizeBytes}, ${input.sha256})
+  `;
+  return true;
 }

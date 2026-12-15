@@ -7,6 +7,7 @@ import { ATESTADO_TEMPLATE_B64 } from './atestado-template';
 // Datas: atendimento, fecho, "Emitido em" e assinatura são sempre hoje/agora
 // (America/Sao_Paulo). O início dos sintomas é a data do formulário (padrão:
 // hoje), impressa em linha própria — pode diferir do dia do atendimento.
+// Os QR codes do modelo só aparecem quando o extra de verificação está selecionado.
 
 export type AtestadoPdfFields = {
   name: string;
@@ -18,6 +19,7 @@ export type AtestadoPdfFields = {
   onsetDate: string | null; // ISO yyyy-mm-dd; null = hoje
   periodDays: number;
   includeCid: boolean;
+  includeQr: boolean;
 };
 
 // CID-10 por motivo principal selecionado no funil (passo 1).
@@ -91,6 +93,14 @@ function baseline(topY: number, size: number) {
   return PAGE_H - topY - size * 0.8;
 }
 
+// Retângulo branco sobre uma área do fundo (origem superior, como nas medidas).
+function coverQr(page: PDFPage, x0: number, y0: number, x1: number, y1: number) {
+  page.drawRectangle({
+    x: x0, y: PAGE_H - y1, width: x1 - x0, height: y1 - y0,
+    color: rgb(1, 1, 1), borderWidth: 0,
+  });
+}
+
 function drawLine(page: PDFPage, text: string, x: number, topY: number, font: PDFFont, size: number) {
   page.drawText(text, { x, y: baseline(topY, size), size, font, color: rgb(0, 0, 0) });
 }
@@ -125,6 +135,12 @@ export async function generateAtestadoPdf(
   const helvetica = await doc.embedFont(StandardFonts.Helvetica);
   const helveticaBold = await doc.embedFont(StandardFonts.HelveticaBold);
   const times = await doc.embedFont(StandardFonts.TimesRoman);
+
+  // Sem o extra de verificação, os QR codes do modelo são removidos.
+  if (!fields.includeQr) {
+    coverQr(page, 470, 22, 578, 130); // QR superior direito
+    coverQr(page, 296, 700, 369, 773); // QR inferior
+  }
 
   const now = saoPauloNow();
   const name = (winAnsiSafe(fields.name) || 'Paciente').toUpperCase();

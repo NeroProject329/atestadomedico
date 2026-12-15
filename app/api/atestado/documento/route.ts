@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { onlyDigits } from '../../../lib/aven';
 import { generateAtestadoPdf, type AtestadoPdfFields } from '../../../lib/atestado-pdf';
-import { getLatestAtestadoPdf, recordIssuedAtestado } from '../../../lib/atestado-store';
+import { getLatestAtestadoPdf, getRequestPixStatus, recordIssuedAtestado } from '../../../lib/atestado-store';
 
 // pdf-lib + Buffer pedem o runtime Node.
 export const runtime = 'nodejs';
@@ -39,6 +39,7 @@ function parseDocument(raw: unknown): AtestadoPdfFields | null {
     onsetDate: onsetRaw && /^\d{4}-\d{2}-\d{2}/.test(onsetRaw) ? onsetRaw : null,
     periodDays,
     includeCid: doc.includeCid === true,
+    includeQr: doc.includeQr === true,
   };
 }
 
@@ -60,6 +61,22 @@ export async function POST(request: Request) {
 
   const externalRef =
     typeof body?.externalRef === 'string' && body.externalRef ? body.externalRef : null;
+
+  // Trava: o PDF só é gerado/salvo com o pagamento da solicitação aprovado (PAID).
+  try {
+    const pixStatus = await getRequestPixStatus(externalRef, taxId);
+    if (pixStatus === false) {
+      return NextResponse.json({ error: 'Banco de dados não configurado.' }, { status: 503 });
+    }
+    if (pixStatus !== 'PAID') {
+      return NextResponse.json(
+        { error: 'Pagamento não confirmado. O atestado só é gerado após a aprovação do pagamento.' },
+        { status: 403 },
+      );
+    }
+  } catch {
+    return NextResponse.json({ error: 'Falha ao verificar o pagamento.' }, { status: 500 });
+  }
 
   let pdfBase64: string | null = null;
 
