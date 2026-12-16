@@ -5,6 +5,7 @@ import SiteFooter from './_components/SiteFooter';
 import { ReasonPicker, SymptomDatePicker } from './_components/ClinicPickers';
 import { CopyPixLine, PixPaymentBox, PixQr, usePixPayment } from './components/PixPayment';
 import { BASE_ATTESTADO_PRICE, formatCurrency as currency } from './lib/pricing';
+import { recordFunnelStages, resetFunnelAttempt } from './lib/funnel-analytics';
 
 const emptyDetails = { cpf: '', name: '', email: '', phone: '', city: '', state: '' };
 type Details = typeof emptyDetails;
@@ -107,6 +108,18 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   const total = BASE_ATTESTADO_PRICE + options.reduce((sum, i) => sum + extras[i].price, 0);
   const go = (n: number) => { if (n === step) return; setDirection(n > step ? 'forward' : 'backward'); setStep(n); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); };
   useEffect(() => {
+    const recordView = () => {
+      const stages = [step];
+      if (paid) stages.push(16);
+      if (receiptDone) stages.push(17);
+      if (pdfReady) stages.push(18);
+      recordFunnelStages(stages);
+    };
+    recordView();
+    document.addEventListener('visibilitychange', recordView);
+    return () => document.removeEventListener('visibilitychange', recordView);
+  }, [step, paid, receiptDone, pdfReady]);
+  useEffect(() => {
     if (step !== 0 || !homeTarget.current) return;
     const target = homeTarget.current;
     homeTarget.current = '';
@@ -136,7 +149,7 @@ export default function Funnel({ startStep = 0 }: { startStep?: number }) {
   }, [step]);
   useEffect(() => { if (step !== 9) return; const timer = window.setTimeout(() => go(10), 4000); return () => window.clearTimeout(timer); }, [step]);
   useEffect(() => { if (step < 10 || step > 13) return; const interval = window.setInterval(() => setQueueNumber(n => Math.max(400, n - 1)), 1000); return () => window.clearInterval(interval); }, [step]);
-  const reset = () => { setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; setReceiptBusy(false); setReceiptMsg(''); setReceiptError(''); setReceiptDone(false); setPdfReady(false); setCertModalClosed(false); go(0); };
+  const reset = () => { resetFunnelAttempt(); setIssue(''); setDiagnosis(''); setOtherDetails(''); setSelected([]); setDate(''); setPreset('Hoje'); setPeriod(1); setOptions([]); setAgree(false); setPaid(false); setDetails({ ...emptyDetails }); setAnalyzeProgress(0); setQueueNumber(512); setPdfUnlocked(false); pdfRecordedRef.current = false; setReceiptBusy(false); setReceiptMsg(''); setReceiptError(''); setReceiptDone(false); setPdfReady(false); setCertModalClosed(false); go(0); };
   const unlockPdf = () => {
     setPdfUnlocked(true);
     if (pdfRecordedRef.current) return;
